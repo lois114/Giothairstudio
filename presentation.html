@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giot Hair Studio · trois pistes de site</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { cream: '#ECE6DC', paper: '#F6F2EB', sand: '#E2DACD', ink: '#1F2119', muted: '#6A665B', clay: '#5F602C', brass: '#B5B07A' },
+      fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'], script: ['"Mrs Saint Delafield"', 'cursive'] },
+    } } };
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    /* Aperçus : la vraie page, réduite */
+    .screen { position: relative; overflow: hidden; background: #ECE6DC; }
+    .screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .desk { aspect-ratio: 1440 / 900; border-radius: 12px; }
+    .desk iframe { width: 1440px; height: 900px; }
+    .phone { width: 100%; aspect-ratio: 390 / 844; border-radius: 28px; }
+    .phone iframe { width: 390px; height: 844px; }
+    .frame-phone { padding: 8px; border-radius: 36px; background: #1F2119; }
+    .frame-desk { padding: 8px; border-radius: 18px; background: #1F2119; }
+    .tab[aria-selected="true"] { background: #1F2119; color: #ECE6DC; border-color: #1F2119; }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans">
+  <header class="mx-auto max-w-7xl px-6 pt-10 pb-6 flex flex-wrap items-end justify-between gap-6">
+    <div class="flex items-center gap-6">
+      <span class="inline-flex flex-col items-center leading-none" aria-label="Giot Hair Studio"><span class="font-script text-7xl text-clay" style="line-height:.85">Giot</span><span class="text-[10px] text-muted -mt-1 tracking-[.4em] pl-[.4em] font-medium">HAIR STUDIO</span></span>
+      <div>
+        <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">Trois pistes pour le site</h1>
+        <p class="mt-1 text-muted">Même contenu, même charte, trois façons de le montrer. Chaque version marche sur téléphone et se réserve en quatre touches.</p>
+      </div>
+    </div>
+    <div role="tablist" aria-label="Versions" class="flex gap-2" id="tabs"></div>
+  </header>
+
+  <main id="versions" class="mx-auto max-w-7xl px-6 pb-20 space-y-24"></main>
+
+  <footer class="mx-auto max-w-7xl px-6 pb-12 text-sm text-muted">
+    Maquettes de travail. Prix, avis, téléphone et photos sont provisoires ; le logo est recréé en attendant le fichier.
+  </footer>
+
+<script>
+const V = [
+  { id: 'a', name: "L'étoile", url: 'index.html',
+    idea: "Une affiche qui bouge. Grandes capitales larges, lettrage tracé à la main, une étoile qu'on touche pour changer de lieu (chez vous, au bureau, à l'hôtel). Le site passe en beige ou en sombre selon le réglage du téléphone.",
+    marks: ['Lettrage à la main qui s\'écrit tout seul', 'Étoile qui tourne et boucle au stylo', 'Boutons en pilule avec petite main', 'Grain de pellicule, clair ou sombre'],
+    feel: 'Jeune, affirmée, qui se remarque' },
+  { id: 'b', name: 'La carte', url: 'versions/carte.html',
+    idea: "La carte du barbier, comme imprimée. Titres en serif fin, lignes de prix en pointillés, photos dans des cadres en arche comme un miroir de salon. Calme et soigné.",
+    marks: ['Prix en pointillés, façon menu', 'Photos en arche, double filet olive', 'Beaucoup d\'air, peu d\'animation', 'Rendez-vous comme une carte à remplir'],
+    feel: 'Classique, posée, haut de gamme' },
+  { id: 'c', name: 'Le trajet', url: 'versions/trajet.html',
+    idea: "Tout part du déplacement. Un tracé pointillé descend la page comme un GPS, d'étape en étape, jusqu'au rendez-vous. Carte de Toulouse mise en avant, gros chiffres, photos pleine largeur.",
+    marks: ['Tracé qui se dessine au défilement', 'Carte de la zone en vedette', 'Gros chiffres : prix, minutes, kilomètres', 'Réservation qui monte du bas sur téléphone'],
+    feel: 'Moderne, pratique, urbaine' },
+];
+const tabs = document.getElementById('tabs'), main = document.getElementById('versions');
+tabs.innerHTML = V.map((v, i) => `<a href="#v-${v.id}" class="tab rounded-full border-[1.5px] border-ink/25 px-4 py-2 text-sm font-semibold hover:border-ink transition-colors">${String.fromCharCode(65 + i)} · ${v.name}</a>`).join('');
+main.innerHTML = V.map((v, i) => `
+  <section id="v-${v.id}" class="scroll-mt-6">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-6">
+        <p class="text-sm font-semibold text-clay">Version ${String.fromCharCode(65 + i)}</p>
+        <h2 class="mt-1 text-4xl md:text-5xl font-semibold tracking-tight">${v.name}</h2>
+        <p class="mt-4 text-muted leading-relaxed">${v.idea}</p>
+        <ul class="mt-6 space-y-2">${v.marks.map(m => `<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 rounded-full bg-clay shrink-0"></span>${m}</li>`).join('')}</ul>
+        <p class="mt-6 text-sm"><span class="text-muted">Ressenti :</span> ${v.feel}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="${v.url}" target="_blank" class="rounded-full bg-ink text-cream font-semibold px-6 py-3 hover:bg-clay transition-colors">Ouvrir le site</a>
+          <a href="${v.url}" target="_blank" data-phone="${v.url}" class="rounded-full border-[1.5px] border-ink font-semibold px-6 py-3 hover:bg-ink hover:text-cream transition-colors">Version téléphone</a>
+        </div>
+      </div>
+      <div class="lg:col-span-8 grid grid-cols-[1fr_auto] gap-5 items-end">
+        <div class="frame-desk"><div class="screen desk"><iframe loading="lazy" src="${v.url}" title="Aperçu ordinateur, version ${v.name}" tabindex="-1"></iframe></div></div>
+        <div class="frame-phone w-[150px] sm:w-[190px]"><div class="screen phone"><iframe loading="lazy" src="${v.url}" title="Aperçu téléphone, version ${v.name}" tabindex="-1"></iframe></div></div>
+      </div>
+    </div>
+  </section>`).join('');
+
+// Les iframes gardent leur vraie taille, réduites à la largeur de leur cadre
+const fitOne = s => { const f = s.querySelector('iframe'); if (s.clientWidth) f.style.transform = `scale(${s.clientWidth / f.offsetWidth})` };
+const fit = () => document.querySelectorAll('.screen').forEach(fitOne);
+const ro = new ResizeObserver(es => es.forEach(e => fitOne(e.target)));
+document.querySelectorAll('.screen').forEach(s => ro.observe(s));
+addEventListener('load', fit); addEventListener('resize', fit); setTimeout(fit, 300);
+
+// « Version téléphone » : ouvre une fenêtre étroite
+document.querySelectorAll('[data-phone]').forEach(a => a.addEventListener('click', e => {
+  if (innerWidth < 700) return;
+  e.preventDefault(); open(a.dataset.phone, '_blank', 'width=400,height=844');
+}));
+
+// Onglet actif selon la section visible
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) tabs.querySelectorAll('a').forEach(a => a.setAttribute('aria-selected', a.hash === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('#versions > section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giot Hair Studio · Gian Lucas, coiffeur homme à domicile à Toulouse</title>
+  <meta name="description" content="Coiffeur homme et barbier à domicile à Toulouse et alentours. Coupe, dégradé, taille de barbe, rasage. Déplacement offert dans 10 km." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: '#5F602C',
+            olivedark: '#4A4B22',
+            brass: '#B5B07A',
+            beige: '#ECE6DC',
+            paper: '#F6F2EB',
+            sand: '#E2DACD',
+            ink: '#1F2119',
+            muted: '#6A665B',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            script: ['"Mrs Saint Delafield"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; font-size: 17px; }
+    section[id] { scroll-margin-top: 4.5rem; }
+    :focus-visible { outline: 2px solid #5F602C; outline-offset: 3px; border-radius: 4px; }
+    .on-dark :focus-visible { outline-color: #B5B07A; }
+    .font-serif { font-optical-sizing: auto; }
+
+    /* Logo recréé en attendant le fichier */
+    .logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+    .logo-script { font-family: 'Mrs Saint Delafield', cursive; color: #5F602C; line-height: .8; }
+    .logo-sub { letter-spacing: .4em; padding-left: .4em; font-weight: 600; font-size: .78em; }
+    .on-dark .logo-script { color: #B5B07A; }
+
+    /* Signature 1 : la ligne pointillée du menu */
+    .leader { flex: 1 1 auto; min-width: 1.25rem; height: 4px; align-self: flex-end; margin: 0 .5rem .42em;
+      background: radial-gradient(circle, rgba(31,33,25,.5) 1.1px, transparent 1.5px) left center / 7px 4px repeat-x; }
+    .on-dark .leader { background-image: radial-gradient(circle, rgba(236,230,220,.42) 1.1px, transparent 1.5px); }
+    .line { display: flex; align-items: baseline; }
+
+    /* Signature 2 : le cadre en arche, double filet, comme un miroir de barbier */
+    .arch { border: 1px solid #5F602C; padding: 6px; border-radius: 9999px 9999px 0 0; }
+    .arch > .arch-in { border: 1px solid #B5B07A; border-radius: 9999px 9999px 0 0; overflow: hidden; height: 100%; }
+    .arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .on-dark .arch { border-color: #B5B07A; }
+    .on-dark .arch > .arch-in { border-color: rgba(181,176,122,.45); }
+
+    /* Le filet double d'une carte imprimée */
+    .card-rule { border: 1px solid rgba(95,96,44,.45); outline: 1px solid rgba(95,96,44,.22); outline-offset: -9px; }
+
+    /* Apparition douce au défilement */
+    .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js [data-reveal].in { opacity: 1; transform: none; }
+
+    /* Réservation */
+    .step-in { animation: stepin .35s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes stepin { from { opacity: 0; transform: translateY(8px); } }
+    .opt { transition: background-color .2s, border-color .2s, color .2s; }
+    .opt[aria-pressed="true"] { background: #5F602C; border-color: #5F602C; color: #F6F2EB; }
+    .opt[aria-pressed="true"] .sub { color: rgba(246,242,235,.8); }
+    .opt[aria-pressed="true"] .leader { background-image: radial-gradient(circle, rgba(246,242,235,.6) 1.1px, transparent 1.5px); }
+    .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+    details[open] .plus { transform: rotate(45deg); }
+    .plus { transition: transform .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .step-in { animation: none; }
+      .plus, .opt, #mobile-cta { transition: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Giot Hair Studio",
+    "founder": "Gian Lucas",
+    "telephone": "+33600000000",
+    "areaServed": "Toulouse et alentours",
+    "priceRange": "€€",
+    "openingHours": "Tu-Sa 09:00-19:00"
+  }
+  </script>
+</head>
+<body class="bg-beige text-ink font-sans">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur border-b border-ink/10">
+    <nav class="mx-auto max-w-6xl h-16 px-5 flex items-center justify-between" aria-label="Navigation principale">
+      <a href="#top" class="logo min-h-[48px] justify-center text-[12px] text-ink/75" aria-label="Giot Hair Studio, haut de page"><span class="logo-script text-[2.5rem]">Giot</span><span class="logo-sub -mt-0.5">HAIR STUDIO</span></a>
+      <ul class="hidden md:flex items-center gap-8 text-[15px] text-muted">
+        <li><a class="hover:text-ink transition-colors" href="#carte">La carte</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#zone">Zone</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#coupes">Coupes</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#avis">Avis</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#faq">Questions</a></li>
+      </ul>
+      <a href="#reserver" class="hidden md:inline-flex items-center min-h-[44px] rounded-md bg-olive text-paper text-[15px] font-semibold px-5 hover:bg-olivedark transition-colors">Prendre rendez-vous</a>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" class="md:hidden inline-flex items-center gap-2 min-h-[44px] -mr-2 px-3 rounded-md text-[16px] font-medium">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+    </nav>
+    <div id="menu" hidden class="md:hidden border-t border-ink/10 bg-paper">
+      <ul class="px-5 py-2 text-[17px]">
+        <li><a class="flex items-center min-h-[48px] border-b border-ink/10" href="#carte">La carte</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-ink/10" href="#zone">Zone</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-ink/10" href="#coupes">Coupes</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-ink/10" href="#avis">Avis</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-ink/10" href="#faq">Questions</a></li>
+        <li class="py-3"><a class="flex items-center justify-center min-h-[48px] rounded-md bg-olive text-paper font-semibold" href="#reserver">Prendre rendez-vous</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO : le miroir et la carte -->
+    <section id="hero" class="bg-paper pt-24 pb-16 md:pt-32 md:pb-24 px-5">
+      <div class="mx-auto max-w-6xl grid md:grid-cols-[1.05fr_.95fr] gap-x-16 gap-y-8 md:gap-y-0">
+        <div class="order-1 md:order-none text-center md:text-left md:col-start-1 md:row-start-1 self-end">
+          <p class="logo text-[15px] md:text-[17px] text-ink/70" role="img" aria-label="Giot Hair Studio"><span class="logo-script text-[6.5rem] md:text-[8.5rem]" aria-hidden="true">Giot</span><span class="logo-sub -mt-1" aria-hidden="true">HAIR STUDIO</span></p>
+        </div>
+        <div class="order-3 md:order-none text-center md:text-left md:col-start-1 md:row-start-2">
+          <h1 class="mt-2 md:mt-8font-serif font-light text-[2.15rem] leading-[1.12] md:text-[3.25rem] tracking-tight">Coiffeur homme et barbier, chez vous.</h1>
+          <p class="mt-4 text-muted leading-relaxed max-w-md mx-auto md:mx-0">Gian Lucas se déplace à Toulouse et 20&nbsp;km autour, du mardi au samedi, de 9&nbsp;h à 19&nbsp;h. Déplacement offert jusqu'à 10&nbsp;km.</p>
+
+          <ul class="mt-8 max-w-md mx-auto md:mx-0 text-left space-y-3" aria-label="Quelques prix">
+            <li class="line text-[17px]"><span>Coupe classique</span><span class="leader"></span><span class="font-serif text-xl tabular-nums">25 €</span></li>
+            <li class="line text-[17px]"><span>Coupe et barbe</span><span class="leader"></span><span class="font-serif text-xl tabular-nums">38 €</span></li>
+            <li class="line text-[17px]"><span>Rasage à l'ancienne</span><span class="leader"></span><span class="font-serif text-xl tabular-nums">25 €</span></li>
+          </ul>
+
+          <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+            <a href="#reserver" class="inline-flex items-center justify-center gap-2 min-h-[52px] rounded-md bg-olive text-paper font-semibold px-7 hover:bg-olivedark transition-colors">
+              Prendre rendez-vous
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#carte" class="inline-flex items-center justify-center min-h-[52px] rounded-md border border-ink/25 font-semibold px-7 hover:border-ink/60 transition-colors">Voir toute la carte</a>
+          </div>
+        </div>
+
+        <figure class="order-2 md:order-none md:col-start-2 md:row-start-1 md:row-span-2 self-center" data-reveal>
+          <div class="arch mx-auto w-[74%] max-w-[300px] md:w-full md:max-w-[420px] aspect-[3/4]">
+            <div class="arch-in"><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?auto=format&fit=crop&w=1200&q=75" alt="Coupe au peigne et aux ciseaux" /></div>
+          </div>
+          <figcaption class="mt-4 text-center text-[16px] text-muted">Peigne et ciseaux, chez un client à Toulouse</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LA CARTE -->
+    <section id="carte" class="px-4 sm:px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-24" data-reveal>
+          <h2 class="font-serif font-light text-[2.5rem] md:text-6xl leading-none">La carte</h2>
+          <p class="mt-4 text-muted leading-relaxed">Prix tout compris. Déplacement offert dans Toulouse.</p>
+          <div class="arch hidden lg:block mt-10 w-full max-w-[300px] aspect-[3/4]">
+            <div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&fit=crop&w=1200&q=75" alt="Taille de barbe aux ciseaux" /></div>
+          </div>
+        </div>
+        <div class="lg:col-span-8 card-rule bg-paper rounded-sm px-6 py-10 sm:px-10 md:px-14 md:py-14" data-reveal style="--d:.1s">
+          <div class="text-center">
+            <span class="logo text-[14px] text-ink/70"><span class="logo-script text-6xl">Giot</span><span class="logo-sub -mt-0.5">HAIR STUDIO</span></span>
+          </div>
+          <div id="price-card" class="mt-10 grid md:grid-cols-2 gap-x-12 gap-y-12"></div>
+          <p class="mt-12 pt-6 border-t border-ink/10 text-[16px] text-muted text-center leading-relaxed">Cheveux au-delà des épaules : +10 €.<br class="hidden sm:block" /> Devis pour mariages, entreprises et groupes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÉROULÉ -->
+    <section class="bg-paper border-y border-ink/10 px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <h2 data-reveal class="font-serif font-light text-[2.25rem] md:text-5xl leading-tight max-w-xl">Un rendez-vous, en trois temps</h2>
+        <ol class="mt-14 grid md:grid-cols-3 gap-12 md:gap-10">
+          <li data-reveal style="--d:.05s" class="flex md:block gap-5">
+            <span class="arch shrink-0 block w-16 h-20 !p-1"><span class="arch-in grid place-items-center font-serif text-3xl text-olive">1</span></span>
+            <div><h3 class="md:mt-6 text-xl font-semibold">Vous réservez</h3>
+            <p class="mt-2 text-muted leading-relaxed">En ligne ou par téléphone. Je rappelle sous 24 h. Une photo de la coupe voulue m'aide beaucoup.</p></div>
+          </li>
+          <li data-reveal style="--d:.15s" class="flex md:block gap-5">
+            <span class="arch shrink-0 block w-16 h-20 !p-1"><span class="arch-in grid place-items-center font-serif text-3xl text-olive">2</span></span>
+            <div><h3 class="md:mt-6 text-xl font-semibold">J'arrive avec ma mallette</h3>
+            <p class="mt-2 text-muted leading-relaxed">Tondeuses, rasoirs, serviettes chaudes, produits pro, bâche. Il me faut une chaise et une prise.</p></div>
+          </li>
+          <li data-reveal style="--d:.25s" class="flex md:block gap-5">
+            <span class="arch shrink-0 block w-16 h-20 !p-1"><span class="arch-in grid place-items-center font-serif text-3xl text-olive">3</span></span>
+            <div><h3 class="md:mt-6 text-xl font-semibold">Je repars, c'est propre</h3>
+            <p class="mt-2 text-muted leading-relaxed">Cheveux ramassés, sol aspiré. Paiement par carte, espèces ou virement.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ZONE -->
+    <section id="zone" class="px-4 sm:px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div data-reveal>
+          <h2 class="font-serif font-light text-[2.25rem] md:text-5xl leading-tight">Où je me déplace</h2>
+          <p class="mt-4 text-muted leading-relaxed max-w-md">Toulouse et 20 km autour. Au-delà, écrivez-moi : je fais une tournée dans le Lauragais un samedi par mois.</p>
+          <ul class="mt-10 space-y-5 max-w-md">
+            <li class="line text-lg"><span>Jusqu'à 10 km</span><span class="leader"></span><span class="font-serif text-xl">Offert</span></li>
+            <li class="line text-lg"><span>De 10 à 20 km</span><span class="leader"></span><span class="font-serif text-xl tabular-nums">5 €</span></li>
+            <li>
+              <div class="line text-lg"><span>Au-delà</span><span class="leader"></span><span class="font-serif text-xl">Sur devis</span></div>
+              <p class="mt-1 text-[16px] text-muted">Offert dès 3 personnes au même endroit</p>
+            </li>
+          </ul>
+
+          <form id="zone-form" class="mt-10 max-w-md" novalidate>
+            <label for="cp" class="block font-medium">Votre code postal</label>
+            <div class="mt-2 flex gap-2">
+              <input id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="31000" class="flex-1 min-w-0 min-h-[52px] rounded-md bg-paper border border-ink/20 px-4 text-lg tabular-nums focus:outline-none focus:border-olive focus-visible:outline-2 focus-visible:outline-olive" />
+              <button class="min-h-[52px] rounded-md bg-ink text-paper font-semibold px-5 hover:bg-olivedark transition-colors">Vérifier</button>
+            </div>
+            <p id="zone-result" class="mt-3 min-h-[1.6rem]" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div data-reveal style="--d:.1s" class="card-rule bg-paper rounded-sm px-6 py-9 sm:px-10 self-start">
+          <h3 class="font-serif text-2xl font-light">Quelques communes</h3>
+          <p class="mt-1 text-muted text-[16px]">Le prix du déplacement, aller et retour</p>
+          <ul id="towns" class="mt-7 space-y-3"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUPES -->
+    <section id="coupes" class="bg-paper border-y border-ink/10 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 flex items-end justify-between gap-6">
+        <h2 data-reveal class="font-serif font-light text-[2.25rem] md:text-5xl leading-tight">Coupes et barbes récentes</h2>
+        <a href="#" class="shrink-0 inline-flex items-center min-h-[44px] text-muted hover:text-ink underline underline-offset-4">Instagram</a>
+      </div>
+      <div class="mx-auto max-w-6xl mt-12">
+        <ul class="no-bar flex md:grid md:grid-cols-5 gap-5 overflow-x-auto snap-x snap-mandatory px-5 pb-2" aria-label="Galerie">
+          <li data-reveal class="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto"><figure>
+            <div class="arch aspect-[3/4]"><div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=1200&q=75" alt="Coupe aux ciseaux, texture travaillée" /></div></div>
+            <figcaption class="mt-3 text-[16px] text-muted text-center">Coupe aux ciseaux, texture travaillée</figcaption></figure></li>
+          <li data-reveal style="--d:.08s" class="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto"><figure>
+            <div class="arch aspect-[3/4]"><div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&fit=crop&w=1200&q=75" alt="Taille de barbe aux ciseaux" /></div></div>
+            <figcaption class="mt-3 text-[16px] text-muted text-center">Taille de barbe aux ciseaux</figcaption></figure></li>
+          <li data-reveal style="--d:.16s" class="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto"><figure>
+            <div class="arch aspect-[3/4]"><div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=75" alt="Contours au rasoir droit" /></div></div>
+            <figcaption class="mt-3 text-[16px] text-muted text-center">Contours au rasoir droit</figcaption></figure></li>
+          <li data-reveal style="--d:.24s" class="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto"><figure>
+            <div class="arch aspect-[3/4]"><div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=1200&q=75" alt="Dégradé à la tondeuse" /></div></div>
+            <figcaption class="mt-3 text-[16px] text-muted text-center">Dégradé à la tondeuse</figcaption></figure></li>
+          <li data-reveal style="--d:.32s" class="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-auto"><figure>
+            <div class="arch aspect-[3/4]"><div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1635273051839-003bf06a8751?auto=format&fit=crop&w=1200&q=75" alt="Finitions aux ciseaux" /></div></div>
+            <figcaption class="mt-3 text-[16px] text-muted text-center">Finitions aux ciseaux</figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- À PROPOS : bande sombre -->
+    <section class="on-dark bg-ink text-beige px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl grid md:grid-cols-[.85fr_1.15fr] gap-12 md:gap-20 items-center">
+        <div data-reveal class="arch mx-auto w-[78%] max-w-[380px] md:w-full aspect-[3/4]">
+          <div class="arch-in"><img loading="lazy" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1200&q=75" alt="Gian Lucas, en tablier, sèche les cheveux d'un client" /></div>
+        </div>
+        <div data-reveal style="--d:.1s">
+          <p class="font-serif font-light text-7xl md:text-8xl text-brass leading-none tabular-nums">12 ans</p>
+          <h2 class="mt-5 font-serif font-light text-3xl md:text-4xl leading-tight">Huit en barber shop, quatre sur la route</h2>
+          <div class="mt-6 space-y-4 text-beige/75 leading-relaxed max-w-lg">
+            <p>J'ai appris le métier dans un barber shop du centre de Toulouse. En 2022, je me suis lancé à domicile : plus de temps pour chaque client, pas de file d'attente le samedi matin.</p>
+            <p>Produits fabriqués en France, outils désinfectés entre chaque client. Mes clients : des cadres pressés, des papas avec leurs fils, des personnes âgées, des futurs mariés qui se préparent entre potes.</p>
+          </div>
+          <ul class="mt-8 max-w-lg space-y-2 text-[16px] text-beige/70">
+            <li class="line"><span>Brevet professionnel coiffure</span><span class="leader"></span><span class="text-brass">BP</span></li>
+            <li class="line"><span>Barbier</span><span class="leader"></span><span class="text-brass">CAP</span></li>
+            <li class="line"><span>Dégradés, cheveux crépus et bouclés</span><span class="leader"></span><span class="text-brass">Oui</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS -->
+    <section id="avis" class="px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl grid lg:grid-cols-12 gap-12">
+        <figure data-reveal class="lg:col-span-7">
+          <svg class="h-10 w-10 text-olive" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          <blockquote class="mt-6 font-serif font-light text-[1.75rem] md:text-4xl leading-snug">Mon père ne sort plus beaucoup. Il attend maintenant le passage de Gian Lucas, ils parlent rugby pendant toute la coupe.</blockquote>
+          <figcaption class="mt-6 text-muted">Thomas R. · Saint-Cyprien</figcaption>
+        </figure>
+        <div data-reveal style="--d:.12s" class="lg:col-span-5 lg:pt-14 space-y-10">
+          <figure class="border-t border-ink/15 pt-6">
+            <blockquote class="text-lg leading-relaxed">« Gian Lucas passe tous les mois, il coupe mes deux fils puis moi. Trois coupes, zéro trajet, et les gamins adorent la tondeuse. »</blockquote>
+            <figcaption class="mt-3 text-[16px] text-muted">Karim B. · Balma</figcaption>
+          </figure>
+          <figure class="border-t border-ink/15 pt-6">
+            <blockquote class="text-lg leading-relaxed">« Rasage à l'ancienne pour moi et mes témoins le matin du mariage. Le meilleur moment de la journée avant la cérémonie. »</blockquote>
+            <figcaption class="mt-3 text-[16px] text-muted">Antoine L. · Colomiers</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-paper border-t border-ink/10 px-5 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl grid lg:grid-cols-12 gap-10 lg:gap-12">
+        <h2 data-reveal class="lg:col-span-4 font-serif font-light text-[2.25rem] md:text-5xl leading-tight">Questions fréquentes</h2>
+        <div class="lg:col-span-8 divide-y divide-ink/10 border-y border-ink/10">
+          <details class="group">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 min-h-[56px] text-lg font-semibold">De quoi avez-vous besoin chez moi ?<svg class="plus h-5 w-5 shrink-0 text-olive" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p class="pb-6 -mt-1 text-muted leading-relaxed">Une chaise sans accoudoirs, une prise électrique et un point d'eau pas trop loin. J'apporte le reste, serviettes chaudes comprises.</p>
+          </details>
+          <details>
+            <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 min-h-[56px] text-lg font-semibold">Combien de temps à l'avance réserver ?<svg class="plus h-5 w-5 shrink-0 text-olive" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p class="pb-6 -mt-1 text-muted leading-relaxed">En général deux ou trois jours suffisent. Pour un mariage, réservez un à trois mois avant, surtout entre mai et septembre.</p>
+          </details>
+          <details>
+            <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 min-h-[56px] text-lg font-semibold">Et si je dois annuler ?<svg class="plus h-5 w-5 shrink-0 text-olive" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p class="pb-6 -mt-1 text-muted leading-relaxed">Prévenez-moi 24 h avant, c'est gratuit. En dessous, je facture le déplacement.</p>
+          </details>
+          <details>
+            <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 min-h-[56px] text-lg font-semibold">Venez-vous en entreprise ?<svg class="plus h-5 w-5 shrink-0 text-olive" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p class="pb-6 -mt-1 text-muted leading-relaxed">Oui. Je m'installe dans une salle de réunion et je coupe vos équipes à la suite, 30 minutes par personne. J'interviens aussi en EHPAD.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RÉSERVER : bande sombre, carte de rendez-vous -->
+    <section id="reserver" class="on-dark bg-ink text-beige px-3 sm:px-5 py-16 md:py-28">
+      <div class="mx-auto max-w-6xl grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16 items-start">
+        <div class="px-2 lg:pt-6">
+          <h2 class="font-serif font-light text-[2.25rem] md:text-6xl leading-[1.05]">On fixe un créneau</h2>
+          <p class="mt-4 text-beige/75 leading-relaxed max-w-sm">Quatre choix, moins d'une minute. Gian confirme par SMS dans la journée.</p>
+          <ul class="mt-6 max-w-sm space-y-2 text-[16px] text-beige/75">
+            <li class="line"><span>Du mardi au samedi</span><span class="leader"></span><span>9 h – 19 h</span></li>
+            <li class="line"><span>Dimanche et lundi</span><span class="leader"></span><span>Fermé</span></li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="tel:+33600000000" class="inline-flex items-center gap-2 min-h-[44px] font-serif text-2xl tabular-nums hover:text-brass transition-colors">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              06 00 00 00 00</a>
+            <a href="https://wa.me/33600000000" class="inline-flex items-center gap-2 min-h-[44px] text-beige/80 underline underline-offset-4 hover:text-beige">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              Écrire sur WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- La carte de rendez-vous -->
+        <div class="card-rule bg-paper text-ink rounded-sm p-5 sm:p-8 md:p-10 min-h-[560px] flex flex-col" style="outline-color:rgba(95,96,44,.3)">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-ink/10">
+            <span class="logo text-[12px] text-ink/70"><span class="logo-script text-[2.6rem]">Giot</span><span class="logo-sub -mt-0.5">HAIR STUDIO</span></span>
+            <span class="font-serif text-lg md:text-xl font-light text-right">Carte de rendez-vous</span>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <button id="bk-back" type="button" aria-label="Étape précédente" class="invisible -ml-2 grid place-items-center h-11 w-11 shrink-0 rounded-md hover:bg-ink/5">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <ol id="bk-progress" class="flex-1 grid grid-cols-4 gap-2" aria-label="Étapes"></ol>
+          </div>
+
+          <div id="bk-recap" class="mt-4 flex flex-wrap gap-2"></div>
+          <div id="bk-stage" class="mt-5 flex-1 flex flex-col"></div>
+          <p id="bk-live" class="sr-only" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="on-dark bg-ink text-beige/65 border-t border-beige/10 px-5 pt-12 pb-28 md:pb-12">
+    <div class="mx-auto max-w-6xl flex flex-col md:flex-row md:items-center justify-between gap-6 text-[16px]">
+      <div class="flex items-center gap-5">
+        <span class="logo text-[13px] text-beige/80" aria-label="Giot Hair Studio"><span class="logo-script text-5xl">Giot</span><span class="logo-sub -mt-0.5">HAIR STUDIO</span></span>
+        <p>Gian Lucas · Coiffeur homme à domicile, Toulouse<br />Du mardi au samedi, 9 h – 19 h</p>
+      </div>
+      <a href="#" class="inline-flex items-center min-h-[44px] hover:text-beige underline underline-offset-4 w-fit">Mentions légales</a>
+    </div>
+  </footer>
+
+  <!-- Barre mobile -->
+  <a id="mobile-cta" href="#reserver" aria-hidden="true" tabindex="-1" class="md:hidden fixed bottom-3 inset-x-3 z-40 flex items-center justify-center min-h-[52px] rounded-md bg-olive text-paper font-semibold translate-y-[150%] opacity-0 pointer-events-none transition-[transform,opacity] duration-300 shadow-[0_8px_24px_-10px_rgba(31,33,25,.6)]">Prendre rendez-vous</a>
+
+  <script>
+    const PRICES = {
+      coupe: [
+        ['Coupe classique', 'Shampoing, ciseaux et tondeuse, coiffage', '25 €', '30 min'],
+        ['Dégradé', 'Fondu à blanc, contours nets', '28 €', '40 min'],
+        ['Coupe aux ciseaux', 'Cheveux mi-longs, texture travaillée', '32 €', '45 min'],
+        ['Tondeuse un sabot', 'Rapide, entre deux coupes', '15 €', '15 min'],
+        ['Coupe cheveux crépus', 'Dégradé, contours, soin hydratant', '30 €', '45 min'],
+        ['Coupe et barbe', 'La formule la plus demandée', '38 €', '50 min'],
+      ],
+      barbe: [
+        ['Taille de barbe', 'Tondeuse, ciseaux, contours, huile', '15 €', '20 min'],
+        ["Rasage à l'ancienne", 'Serviette chaude, rasoir droit, baume', '25 €', '30 min'],
+        ['Contours seuls', 'Nuque et pattes au rasoir', '8 €', '10 min'],
+      ],
+      enfant: [
+        ['Moins de 10 ans', 'Tondeuse ou ciseaux', '15 €', '20 min'],
+        ['10 à 16 ans', 'Coupe et coiffage, dégradé inclus', '20 €', '30 min'],
+        ['Père et fils', 'Deux coupes au même passage', '38 €', '1 h'],
+      ],
+      event: [
+        ['Marié', 'Coupe la veille, rasage le jour J', '70 €', '1 h 15'],
+        ['Témoins et invités', 'Coupe ou barbe, par personne', '25 €', '30 min'],
+        ['Enterrement de vie de garçon', 'Barbier privé pour le groupe', 'Sur devis', ''],
+        ['Entreprise', 'Coupes sur place pour vos équipes', 'Sur devis', ''],
+      ],
+    };
+    const CATS = [['coupe', 'Coupes'], ['barbe', 'Barbe'], ['enfant', 'Enfant'], ['event', 'Événements']];
+    const ICON = {
+      coupe: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+      barbe: '<path d="M4 20 15 9"/><path d="m15 9 4.5-4.5a2.1 2.1 0 0 1 3 3L18 12"/><path d="M18 12 12 6"/>',
+      enfant: '<circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>',
+      event: '<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>',
+    };
+    document.getElementById('price-card').innerHTML = CATS.map(([k, label]) => `
+      <div>
+        <h3 class="flex items-center gap-3 font-serif text-2xl font-light">
+          <svg class="h-5 w-5 text-olive" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${label}</h3>
+        <ul class="mt-5 space-y-5">
+          ${PRICES[k].map(([n, d, p, t]) => `<li>
+            <div class="line"><span class="font-medium">${n}</span><span class="leader"></span><span class="font-serif text-xl text-olive tabular-nums whitespace-nowrap">${p}</span></div>
+            <p class="mt-0.5 text-[16px] text-muted">${d}${t ? ' · ' + t : ''}</p>
+          </li>`).join('')}
+        </ul>
+      </div>`).join('');
+
+    // Zone (démo : codes postaux)
+    const FREE = ['31000','31100','31200','31300','31400','31500','31130','31240','31770','31170','31700','31650'];
+    const NEAR = ['31600','31320','31150','31140','31120','31830','31780','31270','31790'];
+    const TOWNS = [['Toulouse', 'Offert'], ['Blagnac', 'Offert'], ["L'Union", 'Offert'], ['Balma', 'Offert'], ['Colomiers', 'Offert'], ['Tournefeuille', 'Offert'], ['Saint-Orens', 'Offert'], ['Cugnaux', '5 €'], ['Castanet', '5 €'], ['Muret', '5 €'], ['Saint-Jory', '5 €']];
+    document.getElementById('towns').innerHTML = TOWNS.map(([t, p]) => `<li class="line"><span>${t}</span><span class="leader"></span><span class="font-serif text-lg ${p === 'Offert' ? 'text-olive' : ''}">${p}</span></li>`).join('');
+
+    function zoneOf(cp) {
+      if (!/^\d{5}$/.test(cp)) return null;
+      if (FREE.includes(cp)) return { ok: true, fee: 0, text: 'Déplacement offert chez vous' };
+      if (NEAR.includes(cp)) return { ok: true, fee: 5, text: 'Je viens chez vous, avec 5 € de déplacement' };
+      return { ok: false, text: 'Hors zone pour un trajet seul. Appelez-moi, on trouvera une solution.' };
+    }
+    const cpIn = document.getElementById('cp'), cpOut = document.getElementById('zone-result');
+    const zoneCheck = (force) => {
+      cpIn.value = cpIn.value.replace(/\D/g, '').slice(0, 5);
+      const z = zoneOf(cpIn.value);
+      cpOut.className = 'mt-3 min-h-[1.6rem] font-medium ' + (z?.ok ? 'text-olive' : 'text-olivedark');
+      if (z) cpOut.innerHTML = z.ok ? z.text : `${z.text} <a class="underline underline-offset-4" href="tel:+33600000000">06 00 00 00 00</a>`;
+      else cpOut.textContent = force ? 'Entrez un code postal à 5 chiffres' : '';
+    };
+    cpIn.addEventListener('input', () => zoneCheck(false));
+    document.getElementById('zone-form').addEventListener('submit', e => { e.preventDefault(); zoneCheck(true); });
+
+    // Menu mobile
+    const menuBtn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+    const setMenu = open => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open); };
+    menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+
+    // Apparition au défilement
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // Barre mobile : cachée sur le hero et sur la réservation
+    const bar = document.getElementById('mobile-cta');
+    const over = new Set();
+    new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? over.add(e.target.id) : over.delete(e.target.id));
+      const show = over.size === 0;
+      bar.classList.toggle('translate-y-[150%]', !show);
+      bar.classList.toggle('opacity-0', !show);
+      bar.classList.toggle('pointer-events-none', !show);
+      bar.setAttribute('aria-hidden', !show); bar.tabIndex = show ? 0 : -1;
+    }, { threshold: 0 }).observe(document.getElementById('hero'));
+    // même observateur pour la section réservation
+    (() => {
+      const o = new IntersectionObserver(es => es.forEach(e => {
+        e.isIntersecting ? over.add('reserver') : over.delete('reserver');
+        const show = over.size === 0;
+        bar.classList.toggle('translate-y-[150%]', !show);
+        bar.classList.toggle('opacity-0', !show);
+        bar.classList.toggle('pointer-events-none', !show);
+        bar.setAttribute('aria-hidden', !show); bar.tabIndex = show ? 0 : -1;
+      }), { threshold: 0 });
+      o.observe(document.getElementById('reserver'));
+    })();
+
+    // Réservation par étapes (démo : rien n'est envoyé, créneaux pris inventés)
+    (() => {
+      const SERVICES = [
+        ['Coupe classique', '25 €', '30 min'], ['Coupe et barbe', '38 €', '50 min'], ['Dégradé', '28 €', '40 min'],
+        ['Taille de barbe', '15 €', '20 min'], ["Rasage à l'ancienne", '25 €', '30 min'], ['Enfant, moins de 10 ans', '15 €', '20 min'],
+      ];
+      const SLOTS = []; for (let h = 9; h < 19; h++) if (h !== 13) SLOTS.push(h + ' h 00', h + ' h 30');
+      const DAY = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+      const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+      const MONTH = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+      const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+      const STEPS = ['Prestation', 'Date', 'Adresse', 'Contact'];
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const isOpen = d => d.getDay() >= 2 && d > today; // mardi à samedi, à partir de demain
+      const key = d => d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+      const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+      const taken = (d, i) => hash(key(d) * 13 + i * 7) < .3;
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const firstOpen = () => { const d = new Date(today); do d.setDate(d.getDate() + 1); while (!isOpen(d)); return d; };
+
+      const state = { service: null, date: null, slot: null, cp: '', zone: null, name: '', tel: '' };
+      const f0 = firstOpen();
+      let view = new Date(f0.getFullYear(), f0.getMonth(), 1);
+      let step = 0;
+      const stage = document.getElementById('bk-stage'), recap = document.getElementById('bk-recap');
+      const live = document.getElementById('bk-live'), back = document.getElementById('bk-back'), prog = document.getElementById('bk-progress');
+      const tap = () => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); };
+      const short = d => `${DAY[d.getDay()]} ${d.getDate()} ${MONTH[d.getMonth()]}`;
+      const long = d => `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+      const pen = '<svg class="h-4 w-4 text-muted" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+      const chev = d => `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+      function go(n, focus = true) { step = n; render(); if (focus) { const h = stage.querySelector('h3'); h && h.focus({ preventScroll: true }); } }
+
+      function render() {
+        back.classList.toggle('invisible', step === 0 || step === 4);
+        prog.innerHTML = STEPS.map((s, i) => `<li class="text-[14px] ${i === step ? 'text-ink font-semibold' : i < step || step === 4 ? 'text-olive' : 'text-muted'}" ${i === step ? 'aria-current="step"' : ''}>
+          <span class="block h-[3px] rounded-full ${i <= step || step === 4 ? 'bg-olive' : 'bg-ink/10'}"></span>
+          <span class="mt-1.5 hidden sm:block">${s}</span></li>`).join('');
+        const chips = [];
+        if (state.service !== null && step > 0) chips.push([0, `${SERVICES[state.service][0]} · ${SERVICES[state.service][1]}`]);
+        if (state.slot && step > 1) chips.push([1, `${short(state.date)} · ${state.slot}`]);
+        if (state.zone?.ok && step > 2) chips.push([2, state.cp]);
+        recap.innerHTML = step === 4 ? '' : chips.map(([s, t]) => `<button type="button" data-go="${s}" aria-label="Modifier : ${esc(t)}" class="inline-flex items-center gap-2 min-h-[44px] rounded-md border border-ink/15 bg-beige/60 px-3 text-[15px] hover:border-ink/40 transition-colors">${esc(t)}${pen}</button>`).join('');
+        live.textContent = step < 4 ? `Étape ${step + 1} sur 4 : ${STEPS[step]}` : 'Demande enregistrée';
+        const wrap = 'step-in flex-1 flex flex-col';
+        const h3 = t => `<h3 tabindex="-1" class="font-serif font-light text-[1.75rem] md:text-4xl leading-tight focus:outline-none">${t}</h3>`;
+
+        if (step === 0) {
+          stage.innerHTML = `<div class="${wrap}">${h3('Qu\'est-ce qu\'on fait ?')}
+            <div class="mt-5 grid grid-cols-2 gap-2.5">
+              ${SERVICES.map(([n, p, t], i) => `<button type="button" data-service="${i}" aria-pressed="${state.service === i}" class="opt text-left rounded-md border border-ink/15 bg-white/70 hover:border-ink/40 px-3.5 py-3.5 min-h-[92px] flex flex-col justify-between">
+                <span class="font-medium leading-snug">${n}</span>
+                <span class="sub mt-2 line text-[16px] text-muted"><span>${t}</span><span class="leader"></span><span class="font-serif text-lg text-current">${p}</span></span></button>`).join('')}
+            </div>
+            <a href="tel:+33600000000" class="mt-4 inline-flex items-center min-h-[44px] text-[16px] text-muted underline underline-offset-4 w-fit">Mariage, groupe ou entreprise ? Appelez</a>
+          </div>`;
+        }
+
+        if (step === 1) {
+          const y = view.getFullYear(), m = view.getMonth();
+          const start = (new Date(y, m, 1).getDay() + 6) % 7, len = new Date(y, m + 1, 0).getDate();
+          const cells = []; for (let i = 0; i < start; i++) cells.push(null); for (let d = 1; d <= len; d++) cells.push(new Date(y, m, d));
+          const canPrev = view > new Date(today.getFullYear(), today.getMonth(), 1);
+          stage.innerHTML = `<div class="${wrap}">${h3('Quel jour, quelle heure ?')}
+            <div class="mt-5 grid md:grid-cols-[1fr_190px] gap-6">
+              <div>
+                <div class="flex items-center justify-between">
+                  <button type="button" data-month="-1" ${canPrev ? '' : 'disabled'} aria-label="Mois précédent" class="grid place-items-center h-11 w-11 rounded-md hover:bg-ink/5 disabled:opacity-25 disabled:hover:bg-transparent">${chev('m15 18-6-6 6-6')}</button>
+                  <span class="font-serif text-xl first-letter:uppercase">${MONTHS[m]} ${y}</span>
+                  <button type="button" data-month="1" aria-label="Mois suivant" class="grid place-items-center h-11 w-11 rounded-md hover:bg-ink/5">${chev('m9 18 6-6-6-6')}</button>
+                </div>
+                <div class="mt-2 grid grid-cols-7 text-center text-[14px] text-muted" aria-hidden="true">${['lu', 'ma', 'me', 'je', 've', 'sa', 'di'].map(d => `<span class="py-1.5">${d}</span>`).join('')}</div>
+                <div class="grid grid-cols-7 gap-1 text-center">
+                  ${cells.map(d => { if (!d) return '<span></span>';
+                    const open = isOpen(d), sel = state.date && key(d) === key(state.date);
+                    return `<button type="button" data-date="${d.getTime()}" ${open ? '' : 'disabled'} aria-pressed="${!!sel}" aria-label="${long(d)}${open ? '' : ', indisponible'}"
+                      class="opt h-11 w-full rounded-md tabular-nums text-[16px] border ${open ? 'border-ink/10 bg-white/70 hover:border-ink/40' : 'border-transparent text-ink/25 cursor-default'}">${d.getDate()}</button>`; }).join('')}
+                </div>
+                <p class="mt-3 text-[15px] text-muted">Fermé le dimanche et le lundi</p>
+              </div>
+              <div id="bk-slots-wrap" class="${state.date ? '' : 'opacity-50'}">
+                <p class="font-medium">${state.date ? long(state.date) : 'Choisissez un jour'}</p>
+                <div id="bk-slots" class="no-bar mt-3 grid grid-cols-3 md:grid-cols-2 gap-2 md:max-h-[340px] md:overflow-y-auto">
+                  ${state.date ? SLOTS.map((s, i) => { const off = taken(state.date, i);
+                    return `<button type="button" data-slot="${s}" ${off ? 'disabled' : ''} aria-pressed="${state.slot === s}" aria-label="${s}${off ? ', déjà pris' : ''}" class="opt h-11 rounded-md border text-[15px] tabular-nums ${off ? 'border-transparent text-ink/30 line-through cursor-not-allowed' : 'border-ink/15 bg-white/70 hover:border-ink/40'}">${s}</button>`; }).join('') : ''}
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }
+
+        if (step === 2) {
+          stage.innerHTML = `<div class="${wrap}">${h3('Où dois-je venir ?')}
+            <label for="bk-cp" class="mt-6 font-medium">Code postal</label>
+            <input id="bk-cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${esc(state.cp)}" placeholder="31000"
+              class="mt-2 w-full rounded-md bg-white/70 border border-ink/20 px-4 py-3 font-serif text-3xl tracking-[.15em] tabular-nums focus:outline-none focus:border-olive focus-visible:outline-2 focus-visible:outline-olive" />
+            <p id="bk-zone" class="mt-3 min-h-[3rem]"></p>
+            <button id="bk-next" type="button" disabled class="mt-auto min-h-[52px] rounded-md bg-olive text-paper font-semibold hover:bg-olivedark disabled:opacity-30 disabled:cursor-not-allowed">Continuer</button>
+          </div>`;
+          const cp = document.getElementById('bk-cp'), zone = document.getElementById('bk-zone'), next = document.getElementById('bk-next');
+          const check = () => {
+            state.cp = cp.value.replace(/\D/g, '').slice(0, 5); cp.value = state.cp;
+            state.zone = zoneOf(state.cp);
+            if (!state.zone) { zone.textContent = state.cp.length ? 'Cinq chiffres, par exemple 31000' : ''; zone.className = 'mt-3 min-h-[3rem] text-muted'; }
+            else if (state.zone.ok) { zone.innerHTML = `<span class="inline-flex items-center gap-2">${chev('M20 6 9 17l-5-5').replace('h-5 w-5', 'h-5 w-5 text-olive')}${state.zone.fee ? 'Autour de Toulouse · +5 € de déplacement' : 'Déplacement offert'}</span>`; zone.className = 'mt-3 min-h-[3rem] text-olive font-medium'; }
+            else { zone.innerHTML = `Hors zone. Appelez, on trouve une solution : <a href="tel:+33600000000" class="underline underline-offset-4 whitespace-nowrap">06 00 00 00 00</a>`; zone.className = 'mt-3 min-h-[3rem] text-olivedark font-medium'; }
+            next.disabled = !state.zone?.ok;
+          };
+          cp.addEventListener('input', check);
+          cp.addEventListener('keydown', e => { if (e.key === 'Enter' && state.zone?.ok) go(3); });
+          next.addEventListener('click', () => go(3));
+          check();
+        }
+
+        if (step === 3) {
+          const s = SERVICES[state.service];
+          stage.innerHTML = `<form id="bk-who" class="${wrap}" novalidate>${h3('À qui Gian confirme ?')}
+            <label for="bk-name" class="mt-6 font-medium">Prénom</label>
+            <input id="bk-name" autocomplete="given-name" enterkeyhint="next" value="${esc(state.name)}" class="mt-2 w-full min-h-[52px] rounded-md bg-white/70 border border-ink/20 px-4 text-lg focus:outline-none focus:border-olive focus-visible:outline-2 focus-visible:outline-olive" />
+            <label for="bk-tel" class="mt-4 font-medium">Téléphone</label>
+            <input id="bk-tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" value="${esc(state.tel)}" class="mt-2 w-full min-h-[52px] rounded-md bg-white/70 border border-ink/20 px-4 text-lg tabular-nums focus:outline-none focus:border-olive focus-visible:outline-2 focus-visible:outline-olive" />
+            <p id="bk-err" class="mt-2 min-h-[1.5rem] text-olivedark font-medium" role="alert"></p>
+            <div class="mt-auto pt-4 grid gap-2">
+              <button class="min-h-[52px] rounded-md bg-olive text-paper font-semibold hover:bg-olivedark transition-colors">Envoyer la demande · ${s[1]}${state.zone.fee ? ' + 5 €' : ''}</button>
+              <a id="bk-wa" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 min-h-[52px] rounded-md border border-ink/20 font-medium hover:border-ink/50 transition-colors">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Plutôt sur WhatsApp</a>
+            </div>
+          </form>`;
+          const f = document.getElementById('bk-who'), name = document.getElementById('bk-name'), tel = document.getElementById('bk-tel'), wa = document.getElementById('bk-wa');
+          const msg = () => `Bonjour Gian, je voudrais réserver : ${s[0]} (${s[1]}), ${long(state.date)} à ${state.slot}, au ${state.cp}.${state.name ? ' ' + state.name : ''}${state.tel ? ', ' + state.tel : ''}`;
+          const sync = () => { state.name = name.value.trim(); state.tel = tel.value.trim(); wa.href = 'https://wa.me/33600000000?text=' + encodeURIComponent(msg()); };
+          [name, tel].forEach(i => i.addEventListener('input', sync)); sync();
+          name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tel.focus(); } });
+          f.addEventListener('submit', e => {
+            e.preventDefault(); sync();
+            const err = document.getElementById('bk-err');
+            if (!state.name) { err.textContent = 'Il manque votre prénom'; name.focus(); return; }
+            if (state.tel.replace(/\D/g, '').length < 10) { err.textContent = 'Ce numéro paraît incomplet'; tel.focus(); return; }
+            go(4);
+          });
+        }
+
+        if (step === 4) {
+          const s = SERVICES[state.service];
+          const row = (a, b) => `<li class="line"><span class="text-muted">${a}</span><span class="leader"></span><span class="font-medium text-right">${b}</span></li>`;
+          stage.innerHTML = `<div class="${wrap}">
+            <div class="flex items-center gap-3 text-olive">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+              <span class="font-medium">Demande notée</span>
+            </div>
+            ${h3('C\'est noté, ' + esc(state.name) + '.')}
+            <ul class="mt-6 space-y-3 text-[16px]">
+              ${row('Prestation', esc(s[0]))}
+              ${row('Le', long(state.date))}
+              ${row('À', state.slot)}
+              ${row('Chez vous', state.cp)}
+              ${row('Prix', s[1] + (state.zone.fee ? ' + 5 € de déplacement' : ', déplacement offert'))}
+            </ul>
+            <p class="mt-6 text-muted leading-relaxed">Gian vous confirme par SMS au ${esc(state.tel)} dans la journée.</p>
+            <p class="mt-2 text-[15px] text-muted">Démonstration : rien n'est envoyé pour l'instant.</p>
+            <button type="button" data-reset class="mt-auto pt-6 inline-flex items-center min-h-[44px] text-muted underline underline-offset-4 w-fit">Réserver pour quelqu'un d'autre</button>
+          </div>`;
+        }
+      }
+
+      stage.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b || b.disabled) return;
+        if (b.dataset.service) { tap(); state.service = +b.dataset.service; stage.querySelectorAll('[data-service]').forEach(x => x.setAttribute('aria-pressed', x === b)); setTimeout(() => go(1), 160); }
+        if (b.dataset.month) { view = new Date(view.getFullYear(), view.getMonth() + +b.dataset.month, 1); render(); stage.firstElementChild.classList.remove('step-in'); stage.querySelector(`[data-month="${b.dataset.month}"]`)?.focus(); }
+        if (b.dataset.date) { tap(); state.date = new Date(+b.dataset.date); state.slot = null; render(); stage.firstElementChild.classList.remove('step-in');
+          const first = stage.querySelector('[data-slot]:not([disabled])');
+          if (innerWidth < 768) document.getElementById('bk-slots-wrap').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+          first?.focus({ preventScroll: true }); }
+        if (b.dataset.slot) { tap(); state.slot = b.dataset.slot; b.setAttribute('aria-pressed', 'true'); setTimeout(() => go(2), 160); }
+        if (b.hasAttribute('data-reset')) { Object.assign(state, { service: null, date: null, slot: null, cp: '', zone: null, name: '', tel: '' }); go(0); }
+      });
+      recap.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+      back.addEventListener('click', () => go(step - 1));
+      render();
+    })();
+  </script>
+</body>
+</html>
