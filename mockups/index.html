@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero · 3 maquettes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #E7E2DA; font-family: Manrope, sans-serif; color: #1F1915; }
+    header { padding: 40px 48px 8px; }
+    h1 { font-family: Fraunces, serif; font-weight: 300; font-size: 40px; margin: 0; }
+    header p { color: #6B5D53; margin: 8px 0 0; }
+    .v { padding: 40px 48px; border-bottom: 1px solid rgba(31,25,21,.1); }
+    .v h2 { font-family: Fraunces, serif; font-weight: 400; font-size: 28px; margin: 0; }
+    .v h2 span { color: #A84D27; }
+    .v p { color: #6B5D53; max-width: 760px; margin: 6px 0 24px; line-height: 1.55; }
+    .row { display: flex; gap: 32px; align-items: flex-start; }
+    .frame { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(31,25,21,.4); background: #fff; flex: none; }
+    .desk { width: 960px; height: 600px; }
+    .desk iframe { width: 1440px; height: 900px; transform: scale(.6667); transform-origin: 0 0; border: 0; }
+    .mob { width: 300px; height: 650px; border-radius: 28px; border: 8px solid #1F1915; }
+    .mob iframe { width: 375px; height: 812px; transform: scale(.8); transform-origin: 0 0; border: 0; }
+    .label { font-size: 13px; color: #6B5D53; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hero de Gian Lucas · 3 maquettes</h1>
+    <p>Chaque maquette est montrée sur ordinateur (1440 px) et sur téléphone (375 px).</p>
+  </header>
+
+  <section class="v">
+    <h2><span>A</span> · Portrait en arche</h2>
+    <p>Fond crème, lumineux. La photo est cadrée en arche, comme un miroir de barbier, avec une étiquette de prix posée dessus. Le titre devient « Votre barbier, à domicile ». Sur mobile, la photo passe en premier, puis le texte. Ambiance chaleureuse, rassurante.</p>
+    <div class="row">
+      <div><div class="label">Ordinateur</div><div class="frame desk"><iframe src="hero-a.html"></iframe></div></div>
+      <div><div class="label">Téléphone</div><div class="frame mob"><iframe src="hero-a.html"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="v">
+    <h2><span>B</span> · Carte de barbier</h2>
+    <p>Fond sombre avec une photo voilée. Au centre, une carte à double filet laiton, comme une carte de visite de barbier à l'ancienne : le nom en grand, trois prix et le bouton. Le prix est visible dès l'arrivée. Ambiance old-school, très typée barbier.</p>
+    <div class="row">
+      <div><div class="label">Ordinateur</div><div class="frame desk"><iframe src="hero-b.html"></iframe></div></div>
+      <div><div class="label">Téléphone</div><div class="frame mob"><iframe src="hero-b.html"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="v">
+    <h2><span>C</span> · Écran partagé terracotta</h2>
+    <p>Moitié photo, moitié aplat terracotta. Titre en trois coups : « Pas de salon. Pas d'attente. Juste la coupe. » Sur mobile, la photo occupe le haut de l'écran et le texte suit. Ambiance plus moderne et affirmée.</p>
+    <div class="row">
+      <div><div class="label">Ordinateur</div><div class="frame desk"><iframe src="hero-c.html"></iframe></div></div>
+      <div><div class="label">Téléphone</div><div class="frame mob"><iframe src="hero-c.html"></iframe></div></div>
+    </div>
+  </section>
+</body>
+</html>

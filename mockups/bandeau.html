@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bandeau · 3 maquettes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #E7E2DA; font-family: Manrope, sans-serif; color: #1F1915; }
+    header { padding: 40px 48px 8px; }
+    h1 { font-family: Fraunces, serif; font-weight: 300; font-size: 40px; margin: 0; }
+    header p { color: #6B5D53; margin: 8px 0 0; }
+    .v { padding: 40px 48px; border-bottom: 1px solid rgba(31,25,21,.1); }
+    .v h2 { font-family: Fraunces, serif; font-weight: 400; font-size: 28px; margin: 0; }
+    .v h2 span { color: #A84D27; }
+    .v p { color: #6B5D53; max-width: 760px; margin: 6px 0 24px; line-height: 1.55; }
+    .row { display: flex; gap: 32px; align-items: flex-start; }
+    .frame { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px -20px rgba(31,25,21,.4); background: #fff; flex: none; }
+    .desk { width: 960px; height: 400px; }
+    .desk iframe { width: 1440px; height: 900px; transform: scale(.6667); transform-origin: 0 0; border: 0; }
+    .mob { width: 300px; height: 650px; border-radius: 28px; border: 8px solid #1F1915; }
+    .mob iframe { width: 375px; height: 812px; transform: scale(.8); transform-origin: 0 0; border: 0; }
+    .label { font-size: 13px; color: #6B5D53; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bandeau sous le hero · 3 maquettes</h1>
+    <p>Le bandeau des chiffres (25 €, Offert, 9 h – 19 h) et la bande des prestations. Ordinateur à gauche, téléphone à droite.</p>
+  </header>
+
+  <section class="v">
+    <h2><span>1</span> · Carte posée sur la photo</h2>
+    <p>Les trois infos sont dans une carte claire qui chevauche le bas de la photo, chacune avec une petite icône (ciseaux, repère, horloge). La bande défilante devient discrète : texte plus petit, en gris, séparé par de petits ciseaux. Propre et rassurant.</p>
+    <div class="row">
+      <div><div class="label">Ordinateur</div><div class="frame desk"><iframe src="band-1.html"></iframe></div></div>
+      <div><div class="label">Téléphone</div><div class="frame mob"><iframe src="band-1.html"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="v">
+    <h2><span>2</span> · Bande olive façon menu</h2>
+    <p>Un aplat vert olive (la couleur du logo) avec « L'essentiel, avant de réserver » à gauche et les trois infos en lignes à pointillés, comme sur la carte des tarifs. Les prestations défilent dessous dans l'écriture manuscrite du logo. Le plus fidèle à la charte.</p>
+    <div class="row">
+      <div><div class="label">Ordinateur</div><div class="frame desk"><iframe src="band-2.html"></iframe></div></div>
+      <div><div class="label">Téléphone</div><div class="frame mob"><iframe src="band-2.html"></iframe></div></div>
+    </div>
+  </section>
+
+  <section class="v">
+    <h2><span>3</span> · Infos sur le bas de la photo</h2>
+    <p>Les trois infos s'affichent directement sur le bas de la photo du hero, sur un voile sombre flouté. La bande défilante est remplacée par une rangée de prestations cliquables (étiquettes), qui ne bouge pas. Le plus compact.</p>
+    <div class="row">
+      <div><div class="label">Ordinateur</div><div class="frame desk"><iframe src="band-3.html"></iframe></div></div>
+      <div><div class="label">Téléphone</div><div class="frame mob"><iframe src="band-3.html"></iframe></div></div>
+    </div>
+  </section>
+</body>
+</html>

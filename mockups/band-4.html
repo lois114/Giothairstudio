@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bandeau 4 · Ticket</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Manrope:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="theme.js"></script>
+  <style>.leader { flex: 1; min-width: 1rem; height: 4px; align-self: flex-end; margin-bottom: 6px;
+  background: radial-gradient(circle, rgba(31,33,25,.45) 1.1px, transparent 1.5px) left center / 7px 4px repeat-x; }
+.ticket { position: relative; background: #FBF9F4;
+  -webkit-mask: radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 50% 0 / 18px 51% repeat-x, radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 51% repeat-x;
+          mask: radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 50% 0 / 18px 51% repeat-x, radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 51% repeat-x; }
+.ticket-wrap { filter: drop-shadow(0 18px 24px rgba(31,33,25,.18)); }
+</style>
+</head>
+<body class="bg-cream text-ink font-sans">
+  <div class="relative h-[220px] bg-ink overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?auto=format&fit=crop&w=2000&q=60" alt="" class="absolute inset-0 h-full w-full object-cover object-[70%_70%] opacity-70" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent"></div>
+    <div class="relative mx-auto max-w-7xl px-6 pt-14"><p class="text-cream/40 text-sm">… bas du hero (titre et boutons au-dessus)</p></div>
+  </div>
+
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-20 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+    <div>
+      <p class="text-sm text-clay font-medium">Le prix, sans surprise</p>
+      <h2 class="mt-3 font-serif text-4xl md:text-5xl font-light leading-tight">Ce que vous payez, vraiment</h2>
+      <p class="mt-5 text-muted text-lg leading-relaxed max-w-md">Dans Toulouse, le déplacement est offert. Le prix de la carte est donc le prix que vous payez, chez vous, à l'heure que vous choisissez.</p>
+      <a class="mt-8 inline-flex items-center gap-2 font-medium text-clay underline underline-offset-4">Voir toute la carte</a>
+    </div>
+
+    <div class="ticket-wrap mx-auto w-full max-w-sm md:rotate-[1.5deg]">
+      <div class="ticket px-7 pt-10 pb-12 tabular-nums">
+        <div class="text-center">
+          <p class="font-script text-5xl text-clay leading-none">Giot</p>
+          <p class="text-[9px] tracking-[.4em] pl-[.4em] text-muted font-medium">HAIR STUDIO</p>
+          <p class="mt-4 text-xs text-muted">Passage à domicile · Toulouse</p>
+        </div>
+        <div class="my-6 border-t border-dashed border-ink/25"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex items-baseline gap-2"><span>Coupe classique</span><span class="leader"></span><span>25,00 €</span></li>
+          <li class="flex items-baseline gap-2"><span>Déplacement</span><span class="leader"></span><span>0,00 €</span></li>
+          <li class="flex items-baseline gap-2 text-muted text-sm"><span>Attente</span><span class="leader"></span><span>0 min</span></li>
+        </ul>
+        <div class="my-6 border-t border-dashed border-ink/25"></div>
+        <div class="flex items-baseline justify-between">
+          <span class="font-medium">Total</span>
+          <span class="font-serif text-5xl text-clay">25 €</span>
+        </div>
+        <div class="mt-8 border-t border-dashed border-ink/25 pt-5 text-center text-xs text-muted leading-relaxed">
+          Du mardi au samedi · 9 h – 19 h<br />Carte, espèces ou virement
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="mx-auto max-w-7xl px-6 py-14"><p class="font-serif text-4xl md:text-5xl font-light text-ink/25">Un rendez-vous, en trois temps</p></div>
+</body></html>

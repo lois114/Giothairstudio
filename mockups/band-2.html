@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bandeau 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="theme.js"></script>
+  <style>
+    .marquee { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .leader { flex: 1; min-width: 1rem; height: 4px; align-self: flex-end; margin-bottom: 9px;
+      background: radial-gradient(circle, rgba(236,230,220,.4) 1.1px, transparent 1.5px) left center / 8px 4px repeat-x; }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans">
+  <!-- bas du hero, pour le contexte -->
+  <div class="relative h-[260px] bg-ink overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?auto=format&fit=crop&w=2000&q=60" alt="" class="absolute inset-0 h-full w-full object-cover object-[70%_70%] opacity-70" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent"></div>
+    <div class="relative mx-auto max-w-7xl px-6 pt-16"><p class="text-cream/40 text-sm">… bas du hero (titre et boutons au-dessus)</p></div>
+  </div>
+
+  <section class="bg-clay text-cream">
+    <div class="mx-auto max-w-7xl px-6 py-12 md:py-14 grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+      <p class="md:col-span-4 font-serif text-2xl md:text-3xl font-light leading-snug">L'essentiel, avant de réserver</p>
+      <ul class="md:col-span-8 space-y-4">
+        <li class="flex items-baseline gap-3"><span class="text-cream/80">La coupe classique</span><span class="leader"></span><span class="font-serif text-3xl md:text-4xl whitespace-nowrap">25 €</span></li>
+        <li class="flex items-baseline gap-3"><span class="text-cream/80">Déplacement dans Toulouse</span><span class="leader"></span><span class="font-serif text-3xl md:text-4xl whitespace-nowrap">Offert</span></li>
+        <li class="flex items-baseline gap-3"><span class="text-cream/80">Du mardi au samedi</span><span class="leader"></span><span class="font-serif text-3xl md:text-4xl whitespace-nowrap">9 h – 19 h</span></li>
+      </ul>
+    </div>
+    <div class="border-t border-cream/15 overflow-hidden py-3" aria-hidden="true">
+      <div class="marquee items-center whitespace-nowrap"><span class="font-script text-5xl text-cream px-8 pt-2">Dégradé</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Rasage à la serviette chaude</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Taille de barbe</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Coupe aux ciseaux</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Cheveux crépus</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Père et fils</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Mariés et témoins</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">En entreprise</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Dégradé</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Rasage à la serviette chaude</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Taille de barbe</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Coupe aux ciseaux</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Cheveux crépus</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Père et fils</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">Mariés et témoins</span><span class="text-brass/70">·</span><span class="font-script text-5xl text-cream px-8 pt-2">En entreprise</span><span class="text-brass/70">·</span></div>
+    </div>
+  </section>
+  <!-- début de la section suivante, pour le contexte -->
+  <div class="mx-auto max-w-7xl px-6 py-16"><p class="font-serif text-4xl md:text-5xl font-light text-ink/30">Un rendez-vous, en trois temps</p></div>
+</body></html>

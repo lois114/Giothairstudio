@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero D · Arche et carte posée</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="theme.js"></script>
+  <style>
+    .leader { flex: 1; min-width: 1rem; height: 4px; align-self: flex-end; margin-bottom: 7px;
+      background: radial-gradient(circle, rgba(244,238,229,.35) 1.1px, transparent 1.5px) left center / 8px 4px repeat-x; }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans">
+  <header class="border-b border-ink/10">
+    <nav class="mx-auto max-w-7xl h-16 px-6 flex items-center justify-between">
+      <a class="inline-flex flex-col items-center leading-none " aria-label="Giot Hair Studio"><span class="font-script font-normal text-5xl text-clay" style="line-height:.9">Giot</span><span class="text-[9px] text-muted -mt-1 tracking-[.4em] pl-[.4em] font-medium">HAIR STUDIO</span></a>
+      <ul class="hidden md:flex gap-8 text-sm text-muted"><li>Tarifs</li><li>Zone</li><li>Coupes</li><li>Avis</li></ul>
+      <a class="text-sm font-medium underline underline-offset-4 md:no-underline md:rounded-lg md:bg-ink md:text-cream md:px-4 md:py-2.5">06 00 00 00 00</a>
+    </nav>
+  </header>
+
+  <section class="mx-auto max-w-7xl px-6 pt-8 pb-16 md:py-16 grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+    <div class="md:col-span-6">
+      <p class="text-sm text-clay font-medium">Coiffeur homme &amp; barbier à domicile · Toulouse</p>
+      <h1 class="mt-4 font-serif font-light text-[3.25rem] leading-[.98] md:text-8xl tracking-tight">
+        Votre barbier,<br /><span class="text-clay">à domicile</span>
+      </h1>
+      <p class="mt-6 text-lg text-muted max-w-md leading-relaxed">Dégradé, ciseaux, barbe ou rasage à la serviette chaude. Je viens avec ma mallette, chez vous ou au bureau.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a class="rounded-lg bg-clay text-white font-semibold px-7 py-4 text-center">Prendre rendez-vous</a>
+        <a class="rounded-lg border border-ink/20 font-medium px-7 py-4 text-center">Voir la carte</a>
+      </div>
+    </div>
+
+    <!-- Arche + carte de barbier posée dessus -->
+    <div class="md:col-span-6 relative pb-24 md:pb-0">
+      <div class="ml-auto w-[82%] md:w-[78%] aspect-[3/4] rounded-t-full overflow-hidden bg-sand border-[6px] border-paper shadow-[0_24px_48px_-24px_rgba(31,25,21,.45)]">
+        <img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&fit=crop&w=900&q=75" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute bottom-0 md:bottom-10 left-0 w-[86%] sm:w-80 rounded-xl bg-ink text-cream p-1.5 border border-brass/50 shadow-[0_24px_40px_-20px_rgba(31,25,21,.6)]">
+        <div class="rounded-lg border border-brass/30 px-5 py-5">
+          <p class="font-script text-4xl text-brass leading-none">Giot</p>
+          <p class="text-xs text-cream/60">Gian Lucas · barbier à domicile</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-baseline gap-2"><span>Coupe</span><span class="leader"></span><span class="font-serif text-lg text-brass">25 €</span></li>
+            <li class="flex items-baseline gap-2"><span>Coupe et barbe</span><span class="leader"></span><span class="font-serif text-lg text-brass">38 €</span></li>
+            <li class="flex items-baseline gap-2"><span>Rasage à l'ancienne</span><span class="leader"></span><span class="font-serif text-lg text-brass">25 €</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

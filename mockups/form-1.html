@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Réservation · en 4 touches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="theme.js"></script>
+  <style>
+    .no-bar { scrollbar-width: none } .no-bar::-webkit-scrollbar { display: none }
+    .step { animation: in .35s cubic-bezier(.2,.8,.2,1) both }
+    .step.back { animation-name: in-back }
+    @keyframes in { from { opacity: 0; transform: translateX(24px) } }
+    @keyframes in-back { from { opacity: 0; transform: translateX(-24px) } }
+    .opt { transition: background-color .2s, border-color .2s, color .2s, transform .15s }
+    .opt:active { transform: scale(.97) }
+    .opt[aria-pressed="true"] { background: #1F2119; color: #ECE6DC; border-color: #1F2119 }
+    .opt[aria-pressed="true"] .sub { color: rgba(236,230,220,.65) }
+    .check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s .15s ease-out forwards }
+    .check circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: draw .6s ease-out forwards }
+    @keyframes draw { to { stroke-dashoffset: 0 } }
+    .bar i { transition: transform .4s cubic-bezier(.2,.8,.2,1); transform-origin: left }
+    @media (prefers-reduced-motion: reduce) { .step, .check path, .check circle { animation: none; stroke-dashoffset: 0 } }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans">
+  <section id="reserver" class="px-3 sm:px-6 py-10 md:py-24">
+    <div class="mx-auto max-w-6xl rounded-3xl overflow-hidden grid md:grid-cols-[1fr_1.35fr] border border-ink/10">
+
+      <!-- Côté olive : réduit au strict nécessaire sur téléphone -->
+      <div class="bg-clay text-cream px-6 py-7 md:p-12 flex md:block items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif font-light text-3xl md:text-6xl leading-[1.02]">On fixe<br class="hidden md:block" /> un créneau</h2>
+          <p class="hidden md:block mt-5 text-cream/85 leading-relaxed max-w-sm">Quatre touches, moins d'une minute. Gian confirme par SMS dans la journée.</p>
+        </div>
+        <div class="flex md:mt-10 md:flex-col gap-2 md:gap-3 shrink-0">
+          <a href="tel:+33600000000" aria-label="Appeler" class="grid place-items-center h-12 w-12 md:h-auto md:w-fit md:place-items-start rounded-full md:rounded-none bg-cream/10 md:bg-transparent">
+            <svg class="md:hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            <span class="hidden md:inline font-serif text-4xl tabular-nums">06 00 00 00 00</span>
+          </a>
+          <a href="https://wa.me/33600000000" aria-label="WhatsApp" class="grid place-items-center h-12 w-12 md:h-auto md:w-fit rounded-full md:rounded-none bg-cream/10 md:bg-transparent md:inline-flex md:items-center md:gap-2 text-cream/85">
+            <svg class="h-5 w-5 md:h-[18px] md:w-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span class="hidden md:inline">Écrire sur WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Le formulaire par étapes -->
+      <div class="bg-paper p-5 sm:p-8 md:p-12 min-h-[560px] flex flex-col">
+        <div class="flex items-center gap-3">
+          <button id="back" type="button" aria-label="Étape précédente" class="invisible -ml-2 grid place-items-center h-10 w-10 rounded-full hover:bg-ink/5 cursor-pointer">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="bar flex-1 grid grid-cols-4 gap-1.5" aria-hidden="true">
+            <span class="h-1 rounded-full bg-ink/10 overflow-hidden"><i class="block h-full bg-clay"></i></span>
+            <span class="h-1 rounded-full bg-ink/10 overflow-hidden"><i class="block h-full bg-clay"></i></span>
+            <span class="h-1 rounded-full bg-ink/10 overflow-hidden"><i class="block h-full bg-clay"></i></span>
+            <span class="h-1 rounded-full bg-ink/10 overflow-hidden"><i class="block h-full bg-clay"></i></span>
+          </div>
+          <span id="count" class="text-sm text-muted tabular-nums w-8 text-right">1/4</span>
+        </div>
+
+        <!-- Récap : chaque choix fait se tape pour y revenir -->
+        <div id="recap" class="mt-4 flex flex-wrap gap-2 min-h-8"></div>
+
+        <div id="stage" class="mt-4 flex-1 flex flex-col" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+<script>
+const SERVICES = [
+  ['Coupe', '25 €', '30 min'], ['Coupe et barbe', '38 €', '50 min'], ['Dégradé', '28 €', '40 min'],
+  ['Barbe', '15 €', '20 min'], ["Rasage à l'ancienne", '25 €', '30 min'], ['Enfant', '15 €', '20 min'],
+];
+const SLOTS = []; for (let h = 9; h < 19; h++) if (h !== 13) SLOTS.push(h + ' h 00', h + ' h 30');
+const DAY = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const MONTH = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const isOpen = d => d.getDay() >= 2 && d > today; // mardi à samedi, à partir de demain
+const firstOpen = () => { const d = new Date(today); do d.setDate(d.getDate() + 1); while (!isOpen(d)); return d };
+const key = d => d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) };
+const taken = (d, si) => hash(key(d) * 13 + si * 7) < .3; // démo : créneaux déjà pris
+
+const state = { service: null, date: firstOpen(), view: null, slot: null, cp: '', zone: null, name: '', tel: '' };
+let step = 0, dir = 1;
+const stage = document.getElementById('stage'), recap = document.getElementById('recap');
+const tap = () => navigator.vibrate?.(8);
+
+function zoneOf(cp) {
+  if (!/^\d{5}$/.test(cp)) return null;
+  if (['31000','31100','31200','31300','31400','31500'].includes(cp)) return { ok: true, text: 'Toulouse · déplacement offert' };
+  if (cp.startsWith('31') || cp.startsWith('82') || cp.startsWith('81')) return { ok: true, text: 'Autour de Toulouse · +5 € de déplacement' };
+  return { ok: false, text: 'Hors zone. Appelez, on trouve une solution.' };
+}
+const dayLabel = () => `${DAY[state.date.getDay()]} ${state.date.getDate()} ${MONTH[state.date.getMonth()]}`;
+state.view = new Date(state.date.getFullYear(), state.date.getMonth(), 1);
+
+function go(n) { dir = n > step ? 1 : -1; step = n; render() }
+
+function renderRecap() {
+  const chips = [];
+  if (state.service !== null && step > 0) chips.push([0, SERVICES[state.service][0]]);
+  if (state.slot !== null && step > 1) chips.push([1, `${dayLabel()} · ${state.slot}`]);
+  if (state.zone && step > 2) chips.push([2, state.cp]);
+  recap.innerHTML = chips.map(([s, t]) => `<button type="button" data-go="${s}" class="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1.5 text-sm hover:bg-ink/10 transition-colors">${t}<svg class="h-3.5 w-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>`).join('');
+}
+
+function render() {
+  document.querySelectorAll('.bar i').forEach((b, i) => b.style.transform = `scaleX(${i < step || step === 4 ? 1 : i === step ? .35 : 0})`);
+  document.getElementById('count').textContent = step < 4 ? `${step + 1}/4` : '';
+  document.getElementById('back').classList.toggle('invisible', step === 0 || step === 4);
+  renderRecap();
+  const cls = `step ${dir < 0 ? 'back' : ''} flex-1 flex flex-col`;
+
+  if (step === 0) stage.innerHTML = `<div class="${cls}">
+    <h3 class="font-serif text-3xl md:text-4xl font-light">Qu'est-ce qu'on fait ?</h3>
+    <div class="mt-6 grid grid-cols-2 gap-2.5">
+      ${SERVICES.map(([n, p, t], i) => `<button type="button" data-service="${i}" aria-pressed="${state.service === i}" class="opt cursor-pointer text-left rounded-2xl border border-ink/15 bg-white px-4 py-4 min-h-[84px] flex flex-col justify-between">
+        <span class="font-medium leading-tight">${n}</span>
+        <span class="sub mt-2 flex justify-between text-sm text-muted"><span class="font-serif text-lg text-current">${p}</span><span>${t}</span></span></button>`).join('')}
+    </div>
+    <a href="tel:+33600000000" class="mt-5 text-sm text-muted underline underline-offset-4 w-fit">Mariage, groupe ou entreprise ? Appelez</a>
+  </div>`;
+
+  if (step === 1) {
+    const v = state.view, start = (new Date(v.getFullYear(), v.getMonth(), 1).getDay() + 6) % 7;
+    const cells = [];
+    const rows = Math.ceil((start + new Date(v.getFullYear(), v.getMonth() + 1, 0).getDate()) / 7);
+    for (let i = 0; i < rows * 7; i++) cells.push(new Date(v.getFullYear(), v.getMonth(), i - start + 1));
+    const canPrev = v > new Date(today.getFullYear(), today.getMonth(), 1);
+    stage.innerHTML = `<div class="${cls}">
+      <h3 class="font-serif text-3xl md:text-4xl font-light">Quand ?</h3>
+      <div class="mt-5 rounded-2xl border border-ink/10 bg-white grid sm:grid-cols-[1fr_170px] overflow-hidden">
+        <div class="p-3 sm:p-4">
+          <div class="flex items-center justify-between">
+            <button type="button" data-month="-1" ${canPrev ? '' : 'disabled'} aria-label="Mois précédent" class="grid place-items-center h-10 w-10 rounded-full cursor-pointer hover:bg-ink/5 disabled:opacity-20 disabled:cursor-default"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="font-semibold">${MONTHS[v.getMonth()]} ${v.getFullYear()}</span>
+            <button type="button" data-month="1" aria-label="Mois suivant" class="grid place-items-center h-10 w-10 rounded-full cursor-pointer hover:bg-ink/5"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="mt-2 grid grid-cols-7 text-center text-xs text-muted">${['Lu','Ma','Me','Je','Ve','Sa','Di'].map(d => `<span class="py-2">${d}</span>`).join('')}</div>
+          <div class="grid grid-cols-7 gap-y-1 text-center">
+            ${cells.map(d => { const out = d.getMonth() !== v.getMonth(), open = !out && isOpen(d), sel = key(d) === key(state.date);
+              return `<button type="button" data-date="${d.getTime()}" ${open ? '' : 'disabled'} aria-pressed="${sel}" aria-label="${DAY[d.getDay()]} ${d.getDate()} ${MONTH[d.getMonth()]}"
+                class="opt mx-auto grid place-items-center h-10 w-10 rounded-xl tabular-nums border border-transparent ${open ? 'cursor-pointer hover:bg-ink/5' : 'cursor-default'} ${out ? 'text-ink/25' : open ? '' : 'text-ink/30'}">${d.getDate()}</button>` }).join('')}
+          </div>
+          <p class="mt-2 px-1 text-xs text-muted">Fermé le dimanche et le lundi</p>
+        </div>
+        <div class="border-t sm:border-t-0 sm:border-l border-ink/10 p-3 sm:p-4 flex flex-col min-h-0">
+          <p class="text-center font-semibold">${dayLabel()}</p>
+          <div id="slots" class="no-bar mt-3 grid grid-cols-3 sm:grid-cols-1 gap-2 sm:overflow-y-auto sm:max-h-[300px] sm:pr-1">
+            ${SLOTS.map((s, i) => { const off = taken(state.date, i); return `<button type="button" data-slot="${s}" ${off ? 'disabled' : ''} aria-pressed="${state.slot === s}" class="opt rounded-xl border py-3 text-sm font-medium tabular-nums ${off ? 'border-transparent text-ink/25 line-through cursor-not-allowed' : 'cursor-pointer border-ink/15 bg-paper hover:border-ink/40'}">${s}</button>` }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if (step === 2) {
+    stage.innerHTML = `<div class="${cls}">
+      <h3 class="font-serif text-3xl md:text-4xl font-light">Où ?</h3>
+      <label for="cp" class="mt-6 text-sm font-medium">Code postal</label>
+      <input id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${state.cp}" placeholder="31000"
+        class="mt-2 w-full rounded-2xl bg-white border border-ink/15 px-5 py-4 font-serif text-3xl tracking-[.2em] tabular-nums focus:outline-none focus:border-clay" />
+      <p id="zone" class="mt-3 min-h-6 text-sm"></p>
+      <button id="next" type="button" disabled class="mt-auto cursor-pointer rounded-xl bg-ink text-cream font-semibold py-4 disabled:opacity-30 disabled:cursor-not-allowed">Continuer</button>
+    </div>`;
+    const cp = document.getElementById('cp'), zone = document.getElementById('zone'), next = document.getElementById('next');
+    const check = () => {
+      state.cp = cp.value.replace(/\D/g, '').slice(0, 5); cp.value = state.cp;
+      state.zone = zoneOf(state.cp);
+      zone.textContent = state.zone ? state.zone.text : '';
+      zone.className = 'mt-3 min-h-6 text-sm ' + (state.zone?.ok ? 'text-clay font-medium' : 'text-[#9A3B2E]');
+      next.disabled = !state.zone?.ok;
+      if (state.zone?.ok && document.activeElement === cp && cp.dataset.typed) setTimeout(() => go(3), 600);
+    };
+    cp.addEventListener('input', () => { cp.dataset.typed = 1; check() });
+    next.addEventListener('click', () => go(3));
+    check(); setTimeout(() => cp.focus(), 50);
+  }
+
+  if (step === 3) {
+    stage.innerHTML = `<form class="${cls}" id="who" novalidate>
+      <h3 class="font-serif text-3xl md:text-4xl font-light">À qui Gian confirme ?</h3>
+      <label for="name" class="mt-6 text-sm font-medium">Prénom</label>
+      <input id="name" autocomplete="given-name" enterkeyhint="next" value="${state.name}" class="mt-2 w-full rounded-2xl bg-white border border-ink/15 px-5 py-4 text-lg focus:outline-none focus:border-clay" />
+      <label for="tel" class="mt-4 text-sm font-medium">Téléphone</label>
+      <input id="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" value="${state.tel}" class="mt-2 w-full rounded-2xl bg-white border border-ink/15 px-5 py-4 text-lg tabular-nums focus:outline-none focus:border-clay" />
+      <p id="err" class="mt-2 min-h-5 text-sm text-[#9A3B2E]"></p>
+      <div class="mt-auto pt-4 grid gap-2">
+        <button class="cursor-pointer rounded-xl bg-clay text-cream font-semibold py-4 hover:bg-claydark transition-colors">Envoyer · ${SERVICES[state.service][1]}</button>
+        <a id="wa" class="text-center rounded-xl border border-ink/15 py-3.5 font-medium hover:bg-ink/5 transition-colors" target="_blank" rel="noopener">Plutôt sur WhatsApp</a>
+      </div>
+    </form>`;
+    const f = document.getElementById('who'), name = document.getElementById('name'), tel = document.getElementById('tel');
+    const msg = () => `Bonjour Gian, je voudrais réserver : ${SERVICES[state.service][0]}, ${dayLabel()} à ${state.slot}, au ${state.cp}.${state.name ? ' ' + state.name : ''}`;
+    const wa = document.getElementById('wa');
+    const sync = () => { state.name = name.value.trim(); state.tel = tel.value.trim(); wa.href = 'https://wa.me/33600000000?text=' + encodeURIComponent(msg()) };
+    [name, tel].forEach(i => i.addEventListener('input', sync)); sync();
+    name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tel.focus() } });
+    f.addEventListener('submit', e => {
+      e.preventDefault(); sync();
+      const err = document.getElementById('err');
+      if (!state.name) { err.textContent = 'Il manque votre prénom'; name.focus(); return }
+      if (state.tel.replace(/\D/g, '').length < 10) { err.textContent = 'Ce numéro paraît incomplet'; tel.focus(); return }
+      go(4);
+    });
+    setTimeout(() => name.focus(), 50);
+  }
+
+  if (step === 4) stage.innerHTML = `<div class="${cls} items-center justify-center text-center">
+    <svg class="check h-20 w-20 text-clay" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="25"/><path d="m17 29 7 7 15-16"/></svg>
+    <h3 class="mt-6 font-serif text-3xl md:text-4xl font-light">C'est noté, ${state.name}</h3>
+    <p class="mt-3 text-muted max-w-xs">${SERVICES[state.service][0]} le ${dayLabel()} à ${state.slot}. Gian vous confirme par SMS au ${state.tel}.</p>
+    <button type="button" data-reset class="mt-8 cursor-pointer text-sm text-muted underline underline-offset-4">Réserver pour quelqu'un d'autre</button>
+  </div>`;
+}
+
+// Un seul écouteur pour tous les choix
+stage.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.service) { tap(); state.service = +b.dataset.service; b.setAttribute('aria-pressed', 'true'); setTimeout(() => go(1), 180) }
+  if (b.dataset.date) { tap(); state.date = new Date(+b.dataset.date); state.slot = null; dir = 0; render(); stage.firstElementChild.classList.remove('step'); if (innerWidth < 640) document.getElementById('slots').scrollIntoView({ behavior: 'smooth', block: 'center' }) }
+  if (b.dataset.month) { const v = state.view; state.view = new Date(v.getFullYear(), v.getMonth() + +b.dataset.month, 1); dir = 0; render(); stage.firstElementChild.classList.remove('step') }
+  if (b.dataset.slot) { tap(); state.slot = b.dataset.slot; b.setAttribute('aria-pressed', 'true'); setTimeout(() => go(2), 180) }
+  if (b.hasAttribute('data-reset')) { Object.assign(state, { service: null, slot: null, cp: '', zone: null, name: '', tel: '' }); go(0) }
+});
+recap.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go) });
+document.getElementById('back').addEventListener('click', () => go(step - 1));
+render();
+</script>
+</body>
+</html>

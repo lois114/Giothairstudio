@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero B · Carte de barbier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="theme.js"></script>
+  <style>
+    .leader { flex: 1; min-width: 1rem; height: 4px; align-self: flex-end; margin-bottom: 7px;
+      background: radial-gradient(circle, rgba(244,238,229,.35) 1.1px, transparent 1.5px) left center / 8px 4px repeat-x; }
+  </style>
+</head>
+<body class="bg-ink text-cream font-sans">
+  <section class="relative min-h-[100svh] flex flex-col">
+    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=2000&q=70" alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" />
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/40 to-ink"></div>
+
+    <nav class="relative mx-auto max-w-7xl w-full h-16 px-6 flex items-center justify-between">
+      <span class="text-sm text-cream/70">Toulouse et 20 km autour</span>
+      <a class="text-sm text-cream/90 underline underline-offset-4">06 00 00 00 00</a>
+    </nav>
+
+    <div class="relative flex-1 grid place-items-center px-5 py-10">
+      <!-- La carte de visite du barbier -->
+      <div class="w-full max-w-xl rounded-2xl bg-ink/85 backdrop-blur p-2 border border-brass/50">
+        <div class="rounded-xl border border-brass/30 px-6 py-10 md:px-12 md:py-14 text-center">
+          <p class="text-sm text-brass font-medium">Barbier à domicile · Toulouse</p>
+          <h1 class="mt-5 font-serif font-light text-6xl md:text-8xl leading-none">Gian Lucas</h1>
+          <div class="mt-6 flex items-center justify-center gap-4 text-cream/70">
+            <span class="h-px w-10 bg-brass/50"></span>
+            <span class="font-serif text-lg">Le barbier vient chez vous</span>
+            <span class="h-px w-10 bg-brass/50"></span>
+          </div>
+          <ul class="mt-8 space-y-3 text-left max-w-sm mx-auto">
+            <li class="flex items-baseline gap-3"><span>Coupe</span><span class="leader"></span><span class="font-serif text-xl text-brass">25 €</span></li>
+            <li class="flex items-baseline gap-3"><span>Coupe et barbe</span><span class="leader"></span><span class="font-serif text-xl text-brass">38 €</span></li>
+            <li class="flex items-baseline gap-3"><span>Rasage à l'ancienne</span><span class="leader"></span><span class="font-serif text-xl text-brass">25 €</span></li>
+          </ul>
+          <a class="mt-10 inline-block w-full sm:w-auto rounded-lg bg-brass text-ink font-semibold px-8 py-4">Prendre rendez-vous</a>
+          <p class="mt-4 text-sm text-cream/50">Déplacement offert dans Toulouse · Mardi au samedi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
