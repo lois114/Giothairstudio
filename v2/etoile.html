@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giot Hair Studio · Gian Lucas, coiffeur homme à domicile à Toulouse</title>
+  <meta name="description" content="Coiffeur homme et barbier à domicile à Toulouse et alentours. Coupe, dégradé, taille de barbe, rasage. Déplacement offert dans 10 km." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#1E1F17" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nuit: '#1E1F17',   // fond principal
+            soir: '#2A2B20',   // fond secondaire
+            encre: '#23241A',
+            olive: '#4E5133',  // seul accent
+            sauge: '#8A8566',
+            sable: '#BFB5A3',
+            lin: '#DAD2C5',
+            craie: '#EEEAE4',
+            blanc: '#F7F5F1',
+            err: '#9A3B2E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Version du soir fixe : ne suit pas le réglage du téléphone */
+    :root { color-scheme: dark; --glow: 232 200 146; --ease: cubic-bezier(.2,.7,.2,1); }
+    html { scroll-behavior: smooth; background: #1E1F17; }
+    body { -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    section[id] { scroll-margin-top: 4.5rem; }
+    :focus-visible { outline: 2px solid #BFB5A3; outline-offset: 3px; }
+    .on-light :focus-visible { outline-color: #4E5133; }
+
+    /* Grain de pellicule très léger, repris de A */
+    body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .05; filter: invert(1);
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") 0 0 / 180px 180px; }
+
+    /* Titres */
+    .display { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; line-height: 1.02; letter-spacing: -.01em; }
+    .num { font-variant-numeric: lining-nums tabular-nums; }
+
+    /* ===== Signature : le halo =====
+       Fine couronne de lumière chaude autour d'une forme ronde, qui s'allume à l'apparition.
+       Uniquement : les arches des coupes, le bouton principal au survol. */
+    .halo { box-shadow: 0 0 0 1px rgb(var(--glow) / 0), 0 0 0 0 rgb(var(--glow) / 0), 0 0 0 0 rgb(var(--glow) / 0);
+      transition: box-shadow 2.2s var(--ease) var(--hd, .2s); }
+    .halo.lit { box-shadow: 0 0 0 1px rgb(var(--glow) / .85), 0 0 7px 1px rgb(var(--glow) / .5), 0 0 26px 4px rgb(var(--glow) / .16); }
+    .halo > img { filter: brightness(.55) saturate(.9); transition: filter 2.2s var(--ease) var(--hd, .2s); }
+    .halo.lit > img { filter: brightness(.92) saturate(1); }
+
+    /* Arches des coupes */
+    .arch { position: relative; aspect-ratio: 3 / 4; border-radius: 50% 50% 14px 14px / 37.5% 37.5% 14px 14px; overflow: hidden; background: #2A2B20; }
+    .arch > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Boutons en pilule (repris de A) */
+    .pill { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border: 1px solid rgb(238 234 228 / .55); border-radius: 999px; padding: .7rem 1.6rem; font-weight: 500; white-space: nowrap; color: #EEEAE4; transition: background-color .3s, color .3s, border-color .3s, box-shadow .5s var(--ease), transform .25s cubic-bezier(.2,.9,.3,1.4); }
+    .pill:hover { border-color: #EEEAE4; background: rgb(238 234 228 / .06); }
+    .pill:active { transform: scale(.97); }
+    .pill.main { background: #4E5133; border-color: #4E5133; color: #EEEAE4; }
+    .pill.main:hover { background: #4E5133; box-shadow: 0 0 0 1px rgb(var(--glow) / .85), 0 0 7px 1px rgb(var(--glow) / .5), 0 0 24px 3px rgb(var(--glow) / .16); }
+    .on-light .pill { border-color: rgb(35 36 26 / .5); color: #23241A; }
+    .on-light .pill:hover { border-color: #23241A; background: rgb(35 36 26 / .05); }
+    .on-light .pill.main { color: #EEEAE4; border-color: #4E5133; }
+    .cta svg { transition: transform .3s var(--ease); } .cta:hover svg { transform: translateX(4px); }
+
+    /* Lettrage tracé à la main (moteur DA.script de A) */
+    :where(.scribble) { display: block; color: #BFB5A3; }
+    :where(.on-light .scribble) { color: #4E5133; }
+    .scribble svg { display: block; overflow: visible; }
+    .scribble path { fill: none; stroke: currentColor; stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--l,999) var(--l,999); stroke-dashoffset: var(--l,999); }
+    .scribble.in path { animation: write .5s cubic-bezier(.6,.05,.3,1) forwards; }
+    @keyframes write { to { stroke-dashoffset: 0; } }
+
+    /* Boucle au stylo autour de « 12 ans » (reprise de A) */
+    .loop { position: relative; display: inline-block; }
+    .loop > svg { position: absolute; left: -12%; top: -30%; width: 124%; height: 160%; overflow: visible; pointer-events: none; color: #8A8566; }
+    .loop > svg path { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: var(--l,999) var(--l,999); stroke-dashoffset: var(--l,999); }
+    .loop.in > svg path { animation: write 1.8s .3s cubic-bezier(.5,0,.3,1) forwards; }
+
+    /* ===== Apparition des sections : un masque circulaire qui s'ouvre ===== */
+    .iris [data-iris] { clip-path: circle(0% at 50% 9rem); transition: clip-path 1.4s cubic-bezier(.6,0,.2,1); }
+    .iris [data-iris].in { clip-path: circle(150% at 50% 9rem); }
+
+  /* Hero étoile (repris de A, variante sombre appliquée en permanence, fond accordé au miroir) */
+  .stf{
+    --bg:#1E1F17; --ink:#EEEAE4; --accent:#B5B07A; --vig:#000;
+    --grain:.14; --grain-img:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --blend:difference;
+  }
+  .stf{position:relative;isolation:isolate;overflow:clip;container-type:inline-size;display:flex;flex-direction:column;width:100%;min-height:100svh;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}
+  .stf::before{content:'';position:absolute;inset:-50%;z-index:0;pointer-events:none;background-image:var(--grain-img);background-size:180px 180px;opacity:var(--grain);mix-blend-mode:var(--blend);animation:stf-grain .9s steps(1) infinite}
+  .stf::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 45%,color-mix(in oklab,var(--bg) 55%,var(--vig)) 100%)}
+  .stf button{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+  .stf a{color:inherit;text-decoration:none}
+  .stf :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .stf-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .stf-fx{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .stf-dust{position:absolute;border-radius:50%;background:var(--ink)}
+  .stf-scratch{position:absolute;width:1px;background:linear-gradient(transparent,var(--ink),transparent);opacity:.18}
+  .stf-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,4.5cqw,56px) 16px clamp(32px,4cqw,56px)}
+
+  /* Logo Giot : le vrai fichier, crème */
+  .stf-logo{display:inline-flex;line-height:1}
+  .stf-logo img{display:block;width:clamp(104px,9.6cqw,140px);height:auto}
+
+  /* Le titre */
+  .stf-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(48px,7cqw,110px) 0 clamp(40px,6cqw,90px)}
+  .stf-stage{position:relative;display:flex;flex-direction:column;align-items:center;font-size:clamp(30px,9.4cqw,132px)}
+  .stf-stage:hover{--orot:-2.5deg;--osc:1.03}
+  .stf-lead{position:relative;z-index:2;align-self:flex-start;margin:0 0 .12em .1em;color:var(--ink)}
+  .stf-h{position:relative;z-index:2;margin:0;font-family:Archivo,'Arial Black',sans-serif;font-weight:900;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:1em;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+  .stf-ch{display:inline-block}
+  .stf:not(.is-in) .stf-ch{opacity:0}
+  .stf.is-in .stf-ch{animation:stf-drop .7s cubic-bezier(.2,1.5,.35,1) both}
+  .stf-orbit{position:absolute;left:-11%;top:-40%;width:122%;height:170%;z-index:1;overflow:visible;pointer-events:none;color:var(--ink);transform:translate(calc(var(--px,0) * -6px),calc(var(--py,0) * -4px)) rotate(var(--orot,0deg)) scale(var(--osc,1));transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .stf-orbit path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:var(--l,999) var(--l,999);stroke-dashoffset:var(--l,999)}
+  .stf.is-in .stf-orbit path{animation:stf-write 2.2s .25s cubic-bezier(.5,0,.3,1) forwards}
+
+  /* L'étoile */
+  .stf-star-wrap{position:absolute;z-index:3;right:-.6em;top:-1.15em;width:1.45em;height:1.45em;transform:translate(calc(var(--px,0) * 18px),calc(var(--py,0) * 12px));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .stf-star{position:relative;display:block;width:100%;height:100%;border-radius:50%;color:var(--accent);transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+  .stf-star:hover{transform:scale(1.08)}
+  .stf-star:active{transform:scale(.94)}
+  .stf-star-pop{display:block;width:100%;height:100%}
+  .stf-star-svg{display:block;width:100%;height:100%;overflow:visible;animation:stf-spin 48s linear infinite}
+  .stf-star-svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:miter}
+
+  .stf-sparks{position:absolute;inset:0;pointer-events:none}
+  .stf-spark{position:absolute;left:50%;top:50%;height:2px;margin-top:-1px;transform-origin:0 50%;transform:rotate(var(--a))}
+  .stf-spark i{display:block;height:100%;border-radius:2px;background:var(--accent);transform-origin:0 50%;animation:stf-shoot .7s cubic-bezier(.15,.8,.3,1) forwards}
+  .stf-signoff{position:relative;z-index:2;margin:2.2em 0 0;font-size:clamp(13px,1.2cqw,16px);opacity:.85;text-align:center}
+
+  /* Les liens */
+  .stf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(12px,1.4cqw,20px) clamp(8px,1cqw,14px);font-size:clamp(14px,1.3cqw,17px)}
+  .stf-item{display:flex;flex-direction:column;align-items:center}
+  .stf-item.stf-has-hand{padding-bottom:1.3em}
+  .stf-cap{height:1.9em;display:flex;align-items:flex-end;justify-content:center;margin-bottom:.3em}
+  .stf-cap-copied{color:var(--accent)}
+  .stf-pillwrap{position:relative}
+  .stf .stf-pill{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;padding:.45em 1em;line-height:1.25;white-space:nowrap;font-weight:500;color:var(--ink);transition:background .25s,color .25s,transform .25s cubic-bezier(.2,.9,.3,1.4)}
+  .stf-pill:hover,.stf-pill:focus-visible{background:var(--ink);color:var(--bg)}
+  .stf-pill.stf-main{background:var(--ink);color:var(--bg)}
+  .stf-pill.stf-main:hover{background:transparent;color:var(--ink)}
+  .stf-pill:active{transform:scale(.96)}
+  .stf-hand{position:absolute;left:54%;top:calc(100% - .75em);z-index:2;width:1.45em;height:1.85em;pointer-events:none;animation:stf-bob 2.4s ease-in-out infinite}
+  .stf-item:nth-child(3) .stf-hand{animation-delay:-1.2s}
+  .stf-hand svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .22s cubic-bezier(.2,.9,.3,1.4)}
+  .stf-palm{fill:var(--ink);stroke:var(--bg);stroke-width:1.5;stroke-linejoin:round}
+  .stf-knuckle{fill:none;stroke:var(--bg);stroke-width:1.1;stroke-linecap:round}
+  .stf-click{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;opacity:0;transition:opacity .2s}
+  .stf-pillwrap:hover .stf-hand svg,.stf-pillwrap:focus-within .stf-hand svg{transform:translateY(-14%) scale(.9)}
+  .stf-pillwrap:hover .stf-click,.stf-pillwrap:focus-within .stf-click{opacity:1}
+  .stf-sep{display:block;flex:none;width:.72em;height:.72em;margin-top:2.6em;fill:var(--ink);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+  .stf-links:hover .stf-sep{transform:rotate(45deg) scale(1.15)}
+  .stf-sub{margin-top:.75em;font-size:.9em;opacity:.85;transition:color .2s}
+  .stf-sub:hover{color:var(--accent);opacity:1}
+
+  /* Lettrage à la main */
+  .stf-script{display:block;flex:none;overflow:visible}
+  .stf-script path{fill:none;stroke:currentColor;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,999) var(--l,999);stroke-dashoffset:var(--l,999)}
+  .stf.is-in .stf-script path{animation:stf-write .45s cubic-bezier(.6,.05,.3,1) forwards}
+
+  @container (max-width: 640px){.stf-links{flex-direction:column;align-items:center}.stf-sep{display:none}.stf-cap{height:1.6em}}
+  @keyframes stf-write{to{stroke-dashoffset:0}}
+  @keyframes stf-drop{0%{opacity:0;transform:translateY(-.35em) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes stf-spin{to{transform:rotate(360deg)}}
+  @keyframes stf-shoot{0%{transform:translateX(40%) scaleX(.15);opacity:1}100%{transform:translateX(110%) scaleX(.55);opacity:0}}
+  @keyframes stf-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+  @keyframes stf-grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}}
+  @media (prefers-reduced-motion: reduce){
+    .stf::before,.stf-star-svg,.stf-hand{animation:none}
+    .stf:not(.is-in) .stf-ch{opacity:1}
+    .stf.is-in .stf-ch{animation:none}
+    .stf-script path,.stf-orbit path{stroke-dashoffset:0}
+    .stf.is-in .stf-script path,.stf.is-in .stf-orbit path{animation:none}
+    .stf-sparks{display:none}
+    .stf-star-wrap,.stf-orbit{transform:none;transition:none}
+  }
+
+    /* « En résumé » : soulignés tracés à la main */
+    .mark { position: relative; white-space: nowrap; font-style: italic; }
+    .mark::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: -.04em; height: .28em; background: #8A8566;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 90 10, 130 5 S 185 4, 198 7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 3, 90 10, 130 5 S 185 4, 198 7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+      transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); transition-delay: calc(var(--i) * .25s + .6s); }
+    .resume.in .mark::after { transform: scaleX(1); }
+    @media (max-width: 640px) { .mark { white-space: normal; } }
+
+    /* Carte de soirée : lignes fines, prix alignés */
+    .tab { min-height: 44px; padding: 0 .25rem; color: #8A8566; border-bottom: 1px solid transparent; margin-bottom: -1px; transition: color .25s, border-color .25s; cursor: pointer; }
+    .tab:hover { color: #EEEAE4; }
+    .tab[aria-selected="true"] { color: #EEEAE4; border-bottom-color: #BFB5A3; }
+    .menu li { opacity: 0; transform: translateY(6px); animation: rise .5s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms); }
+    .rule { flex: 1; min-width: 1.25rem; height: 1px; align-self: center; background: rgb(191 181 163 / .28); transform-origin: left; transform: scaleX(0); animation: draw .8s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 60ms + .15s); }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes draw { to { transform: scaleX(1); } }
+
+    /* Carte de la zone */
+    .ring { opacity: 0; transform-origin: 200px 200px; transform: scale(.7); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease); }
+    .town { opacity: 0; transition: opacity .6s var(--ease); transition-delay: calc(var(--i) * 70ms + .6s); }
+    .river { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 2.2s var(--ease) .2s; }
+    .map.in .ring, .map.in .town { opacity: 1; transform: none; }
+    .map.in .ring-2 { transition-delay: .25s; }
+    .map.in .river { stroke-dashoffset: 0; }
+
+    /* Coupes : rangée d'arches, défilement horizontal sur téléphone */
+    .arches { display: grid; grid-auto-flow: column; grid-auto-columns: 68%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.25rem .25rem 1rem; }
+    .arches > figure { scroll-snap-align: start; }
+    @media (min-width: 768px) { .arches { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; gap: 1.5rem; } }
+    .no-bar { scrollbar-width: none } .no-bar::-webkit-scrollbar { display: none }
+
+    details summary::-webkit-details-marker { display: none; }
+    details summary .plus { transition: transform .4s var(--ease); }
+    details[open] summary .plus { transform: rotate(45deg); }
+
+    /* Réservation par étapes */
+    .step { animation: in .35s cubic-bezier(.2,.8,.2,1) both }
+    .step.back { animation-name: in-back }
+    @keyframes in { from { opacity: 0; transform: translateX(24px) } }
+    @keyframes in-back { from { opacity: 0; transform: translateX(-24px) } }
+    .opt { transition: background-color .2s, border-color .2s, color .2s, transform .15s }
+    .opt:active { transform: scale(.97) }
+    .opt[aria-pressed="true"] { background: #4E5133; color: #EEEAE4; border-color: #4E5133 }
+    .opt[aria-pressed="true"] .sub { color: rgb(238 234 228 / .75) }
+    .check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: dash .5s .15s ease-out forwards }
+    .check circle { stroke-dasharray: 160; stroke-dashoffset: 160; animation: dash .6s ease-out forwards }
+    @keyframes dash { to { stroke-dashoffset: 0 } }
+    .bar i { transition: transform .4s cubic-bezier(.2,.8,.2,1); transform-origin: left }
+    .field { width: 100%; border-radius: 999px; background: #F7F5F1; border: 1px solid rgb(35 36 26 / .2); padding: .9rem 1.5rem; font-size: 1.125rem; color: #23241A; transition: border-color .2s; }
+    .field:focus { outline: none; border-color: #4E5133; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .halo, .halo > img { transition: none; }
+      .iris [data-iris] { clip-path: none !important; transition: none; }
+      .scribble path, .loop > svg path { stroke-dashoffset: 0; animation: none !important; }
+      .mark::after { transform: none; transition: none; }
+      .menu li, .rule { animation: none; opacity: 1; transform: none; }
+      .ring, .town { opacity: 1; transform: none; transition: none; }
+      .river { stroke-dashoffset: 0; transition: none; }
+      .step, .check path, .check circle { animation: none; stroke-dashoffset: 0 }
+      .pill { transition: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Giot Hair Studio",
+    "founder": "Gian Lucas",
+    "telephone": "+33600000000",
+    "areaServed": "Toulouse et alentours",
+    "priceRange": "€€",
+    "openingHours": "Tu-Sa 09:00-19:00"
+  }
+  </script>
+</head>
+<body class="bg-nuit text-craie font-sans text-base">
+
+  <!-- NAV : masquée tant que le hero est à l'écran -->
+  <header id="site-nav" class="fixed top-0 inset-x-0 z-50 -translate-y-full transition-transform duration-500 bg-nuit/90 backdrop-blur border-b border-craie/10">
+    <nav class="mx-auto max-w-7xl h-16 px-5 md:px-6 flex items-center justify-between">
+      <a href="#top" class="inline-flex items-center min-h-11"><img src="../assets/logo-giot-creme.png" alt="Giot Hair Studio" width="794" height="582" class="h-11 w-auto" /></a>
+      <ul class="hidden md:flex items-center gap-8 text-craie/70">
+        <li><a class="hover:text-craie transition-colors" href="#carte">Tarifs</a></li>
+        <li><a class="hover:text-craie transition-colors" href="#zone">Zone</a></li>
+        <li><a class="hover:text-craie transition-colors" href="#coupes">Coupes</a></li>
+        <li><a class="hover:text-craie transition-colors" href="#avis">Avis</a></li>
+        <li><a class="hover:text-craie transition-colors" href="#faq">Questions</a></li>
+      </ul>
+      <a href="#reserver" class="pill main !min-h-[44px] !py-2 !px-5">Réserver</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO : l'étoile de A, en version du soir -->
+    <section class="stf" id="hero">
+    <div class="stf-fx" id="fx" aria-hidden="true">
+      <span class="stf-scratch" style="left:81%;top:64%;height:9%;transform:rotate(14deg)"></span>
+      <span class="stf-scratch" style="left:13%;top:22%;height:6%;transform:rotate(-8deg)"></span>
+    </div>
+  
+    <div class="stf-in">
+      <a class="stf-logo" href="#top"><img src="../assets/logo-giot-creme.png" alt="Giot Hair Studio" width="794" height="582" /></a>
+  
+      <div class="stf-mid">
+        <div class="stf-stage">
+          <svg class="stf-orbit" id="orbit" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path vector-effect="non-scaling-stroke" /></svg>
+  
+          <span class="stf-star-wrap">
+            <button type="button" class="stf-star" id="star" aria-label="Où d'autre ?">
+              <span class="stf-star-pop" id="pop">
+                <svg class="stf-star-svg" viewBox="-52 -52 104 104" aria-hidden="true" focusable="false"><path id="star-path" vector-effect="non-scaling-stroke" /></svg>
+              </span>
+            </button>
+          </span>
+  
+          <span class="stf-lead" id="lead"></span>
+          <h1 class="stf-h" id="word"></h1>
+        </div>
+        <p class="stf-signoff">Gian Lucas, coiffeur homme et barbier · Toulouse et 20 km autour</p>
+      </div>
+  
+      <nav class="stf-links" aria-label="Réserver">
+        <div class="stf-item stf-has-hand">
+          <span class="stf-cap" data-cap="Un creneau ?" data-seed="7"></span>
+          <span class="stf-pillwrap"><a class="stf-pill stf-main" href="#reserver">Prendre rendez-vous</a><span class="stf-hand" aria-hidden="true"></span></span>
+        </div>
+        <svg class="stf-sep" viewBox="-6 -6 12 12" aria-hidden="true"><path /></svg>
+        <div class="stf-item stf-has-hand">
+          <span class="stf-cap" data-cap="La carte" data-seed="8"></span>
+          <span class="stf-pillwrap"><a class="stf-pill" href="#carte">Coupe dès 25 €</a><span class="stf-hand" aria-hidden="true"></span></span>
+        </div>
+        <svg class="stf-sep" viewBox="-6 -6 12 12" aria-hidden="true"><path /></svg>
+        <div class="stf-item">
+          <span class="stf-cap stf-cap-copied" id="copied"></span>
+          <span class="stf-pillwrap"><button type="button" class="stf-pill" id="phone" title="Copier le numéro">06 00 00 00 00</button></span>
+          <a class="stf-sub" href="https://wa.me/33600000000">Écrire sur WhatsApp</a>
+          <span class="stf-sr" role="status" id="status"></span>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+    <!-- EN RÉSUMÉ -->
+    <section data-iris class="bg-soir border-y border-craie/10">
+      <div data-reveal class="resume mx-auto max-w-6xl px-5 md:px-6 py-16 md:py-24">
+        <span class="scribble text-xl md:text-2xl" data-script="en resume" aria-hidden="true"></span>
+        <p class="mt-3 display font-normal text-[2.15rem] leading-[1.2] md:text-[3.9rem] md:leading-[1.12]">
+          Une coupe à <span class="mark" style="--i:0"><span class="num" data-count="25">25</span>&nbsp;€</span>, chez vous, <span class="mark" style="--i:1">sans frais de déplacement</span> dans Toulouse, du <span class="mark" style="--i:2">mardi au samedi</span> de 9&nbsp;h à&nbsp;19&nbsp;h.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#reserver" class="pill main">Choisir un créneau</a>
+          <a href="#carte" class="pill">Toutes les prestations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÉROULÉ -->
+    <section data-iris class="px-5 md:px-6 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <span class="scribble text-xl md:text-2xl mb-4" data-script="comment ca se passe" aria-hidden="true"></span>
+          <h2 class="display text-[2.4rem] md:text-6xl">Un rendez-vous, en trois temps</h2>
+        </div>
+        <ol class="lg:col-span-8 grid md:grid-cols-3 gap-12 md:gap-8">
+          <li>
+            <img loading="lazy" src="../assets/moodboard/carte-marbre.webp" alt="Carte de visite Giot posée sur du marbre" width="161" height="194" class="h-40 w-32 object-cover rounded-xl brightness-90" />
+            <span class="mt-6 block display italic text-5xl text-sauge num">1</span>
+            <h3 class="mt-2 text-xl font-semibold">Vous réservez</h3>
+            <p class="mt-2 text-sable leading-relaxed">En ligne ou par téléphone. Je rappelle sous 24 h. Une photo de la coupe voulue m'aide beaucoup.</p>
+          </li>
+          <li>
+            <img loading="lazy" src="../assets/moodboard/produits.webp" alt="Flacons de soins pour cheveux et barbe" width="185" height="188" class="h-40 w-32 object-cover rounded-xl brightness-90" />
+            <span class="mt-6 block display italic text-5xl text-sauge num">2</span>
+            <h3 class="mt-2 text-xl font-semibold">J'arrive avec ma mallette</h3>
+            <p class="mt-2 text-sable leading-relaxed">Tondeuses, rasoirs, serviettes chaudes, produits pro, bâche. Il me faut une chaise et une prise.</p>
+          </li>
+          <li>
+            <img loading="lazy" src="../assets/moodboard/serviette.webp" alt="Serviette olive brodée du logo Giot" width="148" height="188" class="h-40 w-32 object-cover rounded-xl brightness-90" />
+            <span class="mt-6 block display italic text-5xl text-sauge num">3</span>
+            <h3 class="mt-2 text-xl font-semibold">Je repars, c'est propre</h3>
+            <p class="mt-2 text-sable leading-relaxed">Cheveux ramassés, sol aspiré. Paiement par carte, espèces ou virement.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LA CARTE : carte de soirée -->
+    <section id="carte" data-iris class="bg-soir border-y border-craie/10 px-5 md:px-6 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Mosaïque d'ambiance -->
+        <div class="lg:col-span-4 order-2 lg:order-1 grid grid-cols-2 gap-3 content-start max-w-sm lg:max-w-none mx-auto w-full" aria-hidden="false">
+          <img loading="lazy" src="../assets/moodboard/fauteuil-cuir.webp" alt="Gros plan d'un fauteuil en cuir olive" width="249" height="181" class="col-span-2 aspect-[4/3] w-full object-cover rounded-xl brightness-[.8]" />
+          <img loading="lazy" src="../assets/moodboard/olives.webp" alt="Coupelle d'olives sur de la pierre" width="133" height="188" class="aspect-[3/4] w-full object-cover rounded-xl brightness-[.8]" />
+          <img loading="lazy" src="../assets/moodboard/logo-carte.webp" alt="Carte beige au logo Giot" width="258" height="205" class="aspect-[3/4] w-full object-cover rounded-xl brightness-[.8]" />
+        </div>
+
+        <div class="lg:col-span-8 order-1 lg:order-2 rounded-[28px] border border-sable/25 px-5 py-10 sm:px-10 md:px-14 md:py-14">
+          <div class="text-center">
+            <span class="scribble text-xl md:text-2xl mx-auto w-fit" data-script="tarifs" aria-hidden="true"></span>
+            <h2 class="mt-3 display text-5xl md:text-7xl">La carte</h2>
+            <p class="mt-3 text-sable">Prix tout compris, déplacement offert dans Toulouse</p>
+          </div>
+
+          <div role="tablist" aria-label="Catégories" class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-1 border-b border-sable/20">
+            <button role="tab" data-tab="coupe" class="tab">Coupes</button>
+            <button role="tab" data-tab="barbe" class="tab">Barbe</button>
+            <button role="tab" data-tab="enfant" class="tab">Enfant</button>
+            <button role="tab" data-tab="event" class="tab">Événements</button>
+          </div>
+
+          <ul id="price-list" class="menu mt-2" role="tabpanel"></ul>
+          <p class="mt-8 text-center text-sauge">Cheveux au-delà des épaules : +10 €. Devis pour mariages, entreprises et groupes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE -->
+    <section id="zone" data-iris class="px-5 md:px-6 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div>
+          <span class="scribble text-xl md:text-2xl mb-4" data-script="jusqu'a 20 km" aria-hidden="true"></span>
+          <h2 class="display text-[2.4rem] md:text-6xl">Où je me déplace</h2>
+          <p class="mt-4 text-sable leading-relaxed max-w-md">Toulouse et 20 km autour. Au-delà, écrivez-moi : je fais une tournée dans le Lauragais un samedi par mois.</p>
+          <ul class="mt-10 max-w-md divide-y divide-sable/15 border-y border-sable/15">
+            <li class="py-4 flex items-center gap-3 text-lg"><span class="h-3 w-3 shrink-0 rounded-full bg-olive ring-1 ring-sable/40"></span><span>Jusqu'à 10 km</span><span class="rule" style="animation:none;transform:none"></span><span class="font-semibold">Offert</span></li>
+            <li class="py-4 flex items-center gap-3 text-lg"><span class="h-3 w-3 shrink-0 rounded-full bg-olive/40 ring-1 ring-sable/40"></span><span>De 10 à 20 km</span><span class="rule" style="animation:none;transform:none"></span><span class="font-semibold num">5 €</span></li>
+            <li class="py-4">
+              <div class="flex items-center gap-3 text-lg"><span class="h-3 w-3 shrink-0 rounded-full ring-1 ring-sable/40"></span><span>Au-delà</span><span class="rule" style="animation:none;transform:none"></span><span class="font-semibold">Sur devis</span></div>
+              <p class="mt-1 text-sauge pl-6">Offert dès 3 personnes au même endroit</p>
+            </li>
+          </ul>
+          <form id="zone-form" class="mt-10 flex gap-2 max-w-md" novalidate>
+            <label for="cp" class="sr-only">Code postal</label>
+            <input id="cp" inputmode="numeric" maxlength="5" placeholder="Votre code postal" class="flex-1 min-w-0 min-h-[48px] rounded-full bg-soir border border-sable/30 px-5 text-craie placeholder:text-sauge num focus:outline-none focus:border-sable" />
+            <button class="cursor-pointer pill main">Vérifier</button>
+          </form>
+          <p id="zone-result" class="mt-4 min-h-6" aria-live="polite"></p>
+        </div>
+
+        <figure class="relative">
+          <svg viewBox="0 0 400 400" class="map w-full max-w-[500px] mx-auto" role="img" aria-label="Carte de la zone d'intervention autour de Toulouse">
+            <circle class="ring" cx="200" cy="200" r="185" fill="#4E5133" fill-opacity=".14" stroke="#8A8566" stroke-opacity=".45"/>
+            <circle class="ring ring-2" cx="200" cy="200" r="95" fill="#4E5133" fill-opacity=".35" stroke="#BFB5A3" stroke-opacity=".5"/>
+            <path class="river" d="M40 400 C110 330 170 270 196 214 S170 120 120 70 S70 10 60 0" fill="none" stroke="#8A8566" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+            <text x="68" y="350" font-family="Manrope" font-size="10" fill="#8A8566" transform="rotate(-42 68 350)">Garonne</text>
+            <g font-family="Manrope" font-size="11" fill="#DAD2C5">
+              <g class="town" style="--i:1"><circle cx="165" cy="163" r="2.5"/><text x="122" y="160">Blagnac</text></g>
+              <g class="town" style="--i:2"><circle cx="244" cy="152" r="2.5"/><text x="250" y="150">L'Union</text></g>
+              <g class="town" style="--i:3"><circle cx="256" cy="194" r="2.5"/><text x="262" y="198">Balma</text></g>
+              <g class="town" style="--i:4"><circle cx="113" cy="190" r="2.5"/><text x="64" y="186">Colomiers</text></g>
+              <g class="town" style="--i:5"><circle cx="118" cy="226" r="2.5"/><text x="50" y="236">Tournefeuille</text></g>
+              <g class="town" style="--i:6"><circle cx="268" cy="238" r="2.5"/><text x="274" y="242">Saint-Orens</text></g>
+              <g class="town" style="--i:7" fill="#BFB5A3"><circle cx="130" cy="272" r="2.5"/><text x="82" y="286">Cugnaux</text></g>
+              <g class="town" style="--i:8" fill="#BFB5A3"><circle cx="258" cy="298" r="2.5"/><text x="264" y="302">Castanet</text></g>
+              <g class="town" style="--i:9" fill="#BFB5A3"><circle cx="160" cy="360" r="2.5"/><text x="168" y="364">Muret</text></g>
+              <g class="town" style="--i:10" fill="#BFB5A3"><circle cx="196" cy="46" r="2.5"/><text x="204" y="50">Saint-Jory</text></g>
+            </g>
+            <circle cx="200" cy="200" r="8" fill="#EEEAE4"/>
+            <circle cx="200" cy="200" r="3" fill="#4E5133"/>
+            <text x="200" y="228" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-weight="500" font-size="22" fill="#EEEAE4">Toulouse</text>
+            <g font-family="Manrope" font-size="10" font-weight="600" fill="#BFB5A3">
+              <text x="200" y="100" text-anchor="middle">10 km · offert</text>
+              <text x="200" y="392" text-anchor="middle">20 km · 5 €</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- COUPES : cadres en arches rétroéclairées -->
+    <section id="coupes" data-iris class="bg-soir border-y border-craie/10 px-5 md:px-6 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <span class="scribble text-xl md:text-2xl mb-4" data-script="chez les clients" aria-hidden="true"></span>
+            <h2 class="display text-[2.4rem] md:text-6xl">Coupes et barbes récentes</h2>
+          </div>
+          <a href="#" class="pill shrink-0">Instagram</a>
+        </div>
+        <div class="arches no-bar mt-8">
+          <figure><div class="arch halo" style="--hd:.1s" data-halo><img loading="lazy" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&fit=crop&w=700&q=70" alt="Coupe aux ciseaux, texture travaillée" /></div><figcaption class="mt-4 text-sable text-center">Coupe aux ciseaux, texture travaillée</figcaption></figure>
+          <figure><div class="arch halo" style="--hd:.3s" data-halo><img loading="lazy" src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&fit=crop&w=700&q=70" alt="Taille de barbe aux ciseaux" /></div><figcaption class="mt-4 text-sable text-center">Taille de barbe aux ciseaux</figcaption></figure>
+          <figure><div class="arch halo" style="--hd:.5s" data-halo><img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=70" alt="Contours au rasoir droit" /></div><figcaption class="mt-4 text-sable text-center">Contours au rasoir droit</figcaption></figure>
+          <figure><div class="arch halo" style="--hd:.7s" data-halo><img loading="lazy" src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=700&q=70" alt="Dégradé à la tondeuse" /></div><figcaption class="mt-4 text-sable text-center">Dégradé à la tondeuse</figcaption></figure>
+          <figure><div class="arch halo" style="--hd:.9s" data-halo><img loading="lazy" src="https://images.unsplash.com/photo-1635273051839-003bf06a8751?auto=format&fit=crop&w=700&q=70" alt="Finitions aux ciseaux" /></div><figcaption class="mt-4 text-sable text-center">Finitions aux ciseaux</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUI VIENT CHEZ VOUS -->
+    <section data-iris class="relative isolate overflow-hidden">
+      <div class="mx-auto max-w-7xl grid md:grid-cols-2 gap-10 md:gap-0 px-5 md:px-6 py-20 md:py-28 items-center">
+        <div class="relative md:pr-12">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1000&q=70" alt="Gian Lucas, en tablier, sèche les cheveux d'un client" class="w-full aspect-[4/5] object-cover rounded-2xl brightness-[.85]" />
+          <img loading="lazy" src="../assets/moodboard/olivier.webp" alt="Branche d'olivier" width="217" height="205" class="hidden sm:block absolute -bottom-8 right-0 md:right-4 w-40 aspect-square object-cover rounded-xl border border-nuit brightness-90" />
+        </div>
+        <div data-reveal class="md:pl-8 lg:pl-12 flex flex-col justify-center">
+          <span class="scribble text-xl md:text-2xl mb-6" data-script="qui vient chez vous" aria-hidden="true"></span>
+          <p class="display italic text-7xl md:text-8xl text-sable num w-fit whitespace-nowrap"><span class="loop"><span data-count="12">12</span> ans</span></p>
+          <h2 class="mt-8 display text-[2rem] md:text-5xl">Huit en barber shop, quatre sur la route</h2>
+          <div class="mt-6 space-y-4 text-sable leading-relaxed max-w-lg">
+            <p>J'ai appris le métier dans un barber shop du centre de Toulouse. En 2022, je me suis lancé à domicile : plus de temps pour chaque client, pas de file d'attente le samedi matin.</p>
+            <p>Produits fabriqués en France, outils désinfectés entre chaque client. Mes clients : des cadres pressés, des papas avec leurs fils, des personnes âgées, des futurs mariés qui se préparent entre potes.</p>
+          </div>
+          <p class="mt-8 text-sauge">Brevet professionnel coiffure · CAP Barbier · Dégradés · Cheveux crépus et bouclés</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS -->
+    <section id="avis" data-iris class="relative isolate overflow-hidden bg-soir border-y border-craie/10 px-5 md:px-6 py-20 md:py-28">
+      <img src="../assets/moodboard/ombre-feuilles.webp" alt="" aria-hidden="true" class="absolute -z-10 right-0 top-0 h-full w-1/2 object-cover blur-md opacity-[.08] grayscale" />
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-12 gap-12">
+        <figure class="lg:col-span-7">
+          <span class="scribble text-xl md:text-2xl mb-6" data-script="ils en parlent" aria-hidden="true"></span>
+          <span class="display text-8xl text-sauge leading-none select-none" aria-hidden="true">“</span>
+          <blockquote class="-mt-6 display italic text-[2rem] md:text-5xl leading-[1.15]">Mon père ne sort plus beaucoup. Il attend maintenant le passage de Gian Lucas, ils parlent rugby pendant toute la coupe.</blockquote>
+          <figcaption class="mt-6 text-sable">Thomas R. · Saint-Cyprien</figcaption>
+        </figure>
+        <div class="lg:col-span-5 lg:pt-16 space-y-10">
+          <figure class="border-t border-sable/20 pt-6">
+            <blockquote class="text-lg leading-relaxed">« Gian Lucas passe tous les mois, il coupe mes deux fils puis moi. Trois coupes, zéro trajet, et les gamins adorent la tondeuse. »</blockquote>
+            <figcaption class="mt-3 text-sauge">Karim B. · Balma</figcaption>
+          </figure>
+          <figure class="border-t border-sable/20 pt-6">
+            <blockquote class="text-lg leading-relaxed">« Rasage à l'ancienne pour moi et mes témoins le matin du mariage. Le meilleur moment de la journée avant la cérémonie. »</blockquote>
+            <figcaption class="mt-3 text-sauge">Antoine L. · Colomiers</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ : section claire -->
+    <section id="faq" data-iris class="on-light bg-lin text-encre px-5 md:px-6 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-4">
+          <span class="scribble text-xl md:text-2xl mb-4" data-script="avant de reserver" aria-hidden="true"></span>
+          <h2 class="display text-[2.4rem] md:text-6xl">Questions fréquentes</h2>
+        </div>
+        <div class="lg:col-span-8 divide-y divide-encre/15 border-y border-encre/15">
+          <details class="py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 min-h-11 text-lg font-semibold">De quoi avez-vous besoin chez moi ?<svg class="plus h-5 w-5 shrink-0 text-olive" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+            <p class="mt-3 text-encre/75 leading-relaxed">Une chaise sans accoudoirs, une prise électrique et un point d'eau pas trop loin. J'apporte le reste, serviettes chaudes comprises.</p>
+          </details>
+          <details class="py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 min-h-11 text-lg font-semibold">Combien de temps à l'avance réserver ?<svg class="plus h-5 w-5 shrink-0 text-olive" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+            <p class="mt-3 text-encre/75 leading-relaxed">En général deux ou trois jours suffisent. Pour un mariage, réservez un à trois mois avant, surtout entre mai et septembre.</p>
+          </details>
+          <details class="py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 min-h-11 text-lg font-semibold">Et si je dois annuler ?<svg class="plus h-5 w-5 shrink-0 text-olive" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+            <p class="mt-3 text-encre/75 leading-relaxed">Prévenez-moi 24 h avant, c'est gratuit. En dessous, je facture le déplacement.</p>
+          </details>
+          <details class="py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-6 min-h-11 text-lg font-semibold">Venez-vous en entreprise ?<svg class="plus h-5 w-5 shrink-0 text-olive" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary>
+            <p class="mt-3 text-encre/75 leading-relaxed">Oui. Je m'installe dans une salle de réunion et je coupe vos équipes à la suite, 30 minutes par personne. J'interviens aussi en EHPAD.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RÉSERVER : section claire -->
+    <section id="reserver" data-iris class="on-light bg-lin text-encre px-2 sm:px-6 pb-16 md:pb-28">
+      <div class="mx-auto max-w-7xl rounded-[28px] overflow-hidden grid md:grid-cols-[1fr_1.35fr] border border-encre/10 shadow-[0_1px_0_rgba(35,36,26,.06)]">
+
+        <!-- Côté olive -->
+        <div class="bg-olive text-craie px-5 py-6 md:p-12 flex md:flex-col items-center md:items-start justify-between gap-4">
+          <div>
+            <span class="scribble text-xl md:text-2xl hidden md:block mb-4 !text-lin" data-script="un creneau ?" aria-hidden="true"></span>
+            <h2 class="display text-[2rem] md:text-6xl">On fixe<br class="hidden md:block" /> un créneau</h2>
+            <p class="hidden md:block mt-5 text-craie/85 leading-relaxed max-w-sm">Quatre touches, moins d'une minute. Gian confirme par SMS dans la journée.</p>
+          </div>
+          <img loading="lazy" src="../assets/moodboard/olivier.webp" alt="Branche d'olivier" width="217" height="205" class="hidden md:block w-40 aspect-square object-cover rounded-full opacity-90" />
+          <div class="flex md:flex-col gap-2 md:gap-3 shrink-0">
+            <a href="tel:+33600000000" aria-label="Appeler" class="grid place-items-center h-12 w-12 md:h-auto md:w-fit md:place-items-start rounded-full md:rounded-none bg-craie/10 md:bg-transparent">
+              <svg class="md:hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              <span class="hidden md:inline display text-4xl num">06 00 00 00 00</span>
+            </a>
+            <a href="https://wa.me/33600000000" aria-label="WhatsApp" class="grid place-items-center h-12 w-12 md:h-auto md:min-h-11 md:w-fit rounded-full md:rounded-none bg-craie/10 md:bg-transparent md:inline-flex md:items-center md:gap-2 text-craie/85">
+              <svg class="h-5 w-5 md:h-[18px] md:w-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span class="hidden md:inline">Écrire sur WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Le formulaire par étapes -->
+        <div class="bg-craie p-4 sm:p-8 md:p-12 min-h-[560px] flex flex-col">
+          <div class="flex items-center gap-3">
+            <button id="bk-back" type="button" aria-label="Étape précédente" class="invisible -ml-2 grid place-items-center h-11 w-11 rounded-full hover:bg-encre/5 cursor-pointer">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="bar flex-1 grid grid-cols-4 gap-1.5" aria-hidden="true">
+              <span class="h-[3px] rounded-full bg-encre/10 overflow-hidden"><i class="block h-full bg-olive"></i></span>
+              <span class="h-[3px] rounded-full bg-encre/10 overflow-hidden"><i class="block h-full bg-olive"></i></span>
+              <span class="h-[3px] rounded-full bg-encre/10 overflow-hidden"><i class="block h-full bg-olive"></i></span>
+              <span class="h-[3px] rounded-full bg-encre/10 overflow-hidden"><i class="block h-full bg-olive"></i></span>
+            </div>
+            <span id="bk-count" class="text-encre/60 num w-9 text-right">1/4</span>
+          </div>
+
+          <div id="bk-recap" class="mt-4 flex flex-wrap gap-2 min-h-8"></div>
+          <div id="bk-stage" class="mt-4 flex-1 flex flex-col" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-nuit text-sable px-5 md:px-6 pt-16 pb-28 md:pb-12 border-t border-craie/10">
+    <div class="mx-auto max-w-7xl mb-10"><span class="scribble text-2xl md:text-4xl" data-script="a bientot chez vous" aria-hidden="true"></span></div>
+    <div class="mx-auto max-w-7xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="flex items-center gap-5">
+        <img src="../assets/logo-giot-creme.png" alt="Giot Hair Studio" width="794" height="582" loading="lazy" class="w-28 h-auto" />
+        <p>Gian Lucas · Coiffeur homme à domicile, Toulouse</p>
+      </div>
+      <a href="#" class="inline-flex items-center min-h-11 hover:text-craie underline underline-offset-4 decoration-sauge/60 w-fit">Mentions légales</a>
+    </div>
+  </footer>
+
+  <!-- Barre mobile -->
+  <a id="mobile-cta" href="#reserver" class="md:hidden fixed bottom-4 inset-x-4 z-40 translate-y-[150%] opacity-0 pointer-events-none transition-[transform,opacity] duration-300 rounded-full bg-olive text-craie text-center font-semibold py-4 border border-sable/30 shadow-[0_8px_24px_-8px_rgba(0,0,0,.6)]">Prendre rendez-vous</a>
+
+  <script>
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) document.documentElement.classList.add('iris');
+
+    // ===== La carte =====
+    const PRICES = {
+      coupe: [
+        ['Coupe classique', 'Shampoing, ciseaux et tondeuse, coiffage', '25 €', '30 min'],
+        ['Dégradé', 'Fondu à blanc, contours nets', '28 €', '40 min'],
+        ['Coupe aux ciseaux', 'Cheveux mi-longs, texture travaillée', '32 €', '45 min'],
+        ['Tondeuse un sabot', 'Rapide, entre deux coupes', '15 €', '15 min'],
+        ['Coupe cheveux crépus', 'Dégradé, contours, soin hydratant', '30 €', '45 min'],
+        ['Coupe et barbe', 'La formule la plus demandée', '38 €', '50 min'],
+      ],
+      barbe: [
+        ['Taille de barbe', 'Tondeuse, ciseaux, contours, huile', '15 €', '20 min'],
+        ["Rasage à l'ancienne", 'Serviette chaude, rasoir droit, baume', '25 €', '30 min'],
+        ['Contours seuls', 'Nuque et pattes au rasoir', '8 €', '10 min'],
+      ],
+      enfant: [
+        ['Moins de 10 ans', 'Tondeuse ou ciseaux', '15 €', '20 min'],
+        ['10 à 16 ans', 'Coupe et coiffage, dégradé inclus', '20 €', '30 min'],
+        ['Père et fils', 'Deux coupes au même passage', '38 €', '1 h'],
+      ],
+      event: [
+        ['Marié', 'Coupe la veille, rasage le jour J', '70 €', '1 h 15'],
+        ['Témoins et invités', 'Coupe ou barbe, par personne', '25 €', '30 min'],
+        ['Enterrement de vie de garçon', 'Barbier privé pour le groupe', 'Sur devis', ''],
+        ['Entreprise', 'Coupes sur place pour vos équipes', 'Sur devis', ''],
+      ],
+    };
+    const list = document.getElementById('price-list');
+    const tabs = document.querySelectorAll('.tab');
+    function show(cat) {
+      tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === cat));
+      list.innerHTML = PRICES[cat].map(([n, d, p, t], i) => `
+        <li class="py-5 border-b border-sable/15 last:border-0" style="--i:${i}">
+          <div class="flex items-baseline gap-4">
+            <span class="text-lg font-medium">${n}</span><span class="rule" style="--i:${i}"></span>
+            <span class="display text-[1.7rem] md:text-3xl num whitespace-nowrap text-right min-w-[3.2ch]">${p}</span>
+          </div>
+          <p class="mt-1 text-sauge">${d}${t ? ' · ' + t : ''}</p>
+        </li>`).join('');
+    }
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+    show('coupe');
+
+    // ===== Apparitions au défilement (masque circulaire, textes, compteurs, carte) =====
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.dataset.count && !reduce) {
+        const end = +e.target.dataset.count, t0 = performance.now();
+        const tick = now => { const k = Math.min(1, (now - t0) / 1200); e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+        setTimeout(() => { e.target.textContent = end }, 1300); // valeur finale garantie
+      }
+      io.unobserve(e.target);
+    }), { threshold: .12 });
+    document.querySelectorAll('[data-reveal], .map, [data-count]').forEach(el => io.observe(el));
+
+    // Masque circulaire : l'IntersectionObserver tient compte du clip-path de la section
+    // (fermée, elle n'est jamais « visible »), donc on regarde sa position au défilement.
+    let pending = [...document.querySelectorAll('[data-iris]')];
+    const irisCheck = () => {
+      pending = pending.filter(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight * .85) { s.classList.add('in'); return false } return true });
+      if (!pending.length) { removeEventListener('scroll', irisCheck); removeEventListener('resize', irisCheck) }
+    };
+    addEventListener('scroll', irisCheck, { passive: true }); addEventListener('resize', irisCheck); irisCheck();
+
+    // Le halo s'allume quand la forme entre dans l'écran
+    const haloIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); haloIo.unobserve(e.target) } }), { threshold: .35 });
+    document.querySelectorAll('[data-halo]').forEach(h => reduce ? h.classList.add('lit') : haloIo.observe(h));
+
+    // ===== Moteur DA unique (repris de A) : lettrage tracé, étoile, boucle. Sert au hero et au reste du site =====
+    const DA = (() => {
+      const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) };
+      const round = v => Math.round(v * 100) / 100;
+      const G = {
+        A:[6,"M0 10L3 0L6 10M1.2 6.2L4.8 6.2"],B:[5.6,"M0 10L0 0L3.2 0Q5.2 0 5.2 2.4Q5.2 4.8 3 4.8L0 4.8M3 4.8Q5.6 4.8 5.6 7.4Q5.6 10 3 10L0 10"],
+        C:[5.5,"M5.5 1.2Q4.6 0 3 0Q0 0 0 5Q0 10 3 10Q4.6 10 5.5 8.8"],D:[5.6,"M0 0L0 10L2.6 10Q5.6 10 5.6 5Q5.6 0 2.6 0Z"],
+        E:[5,"M5 0L0 0L0 10L5 10M0 5L3.8 5"],F:[5,"M5 0L0 0L0 10M0 5L3.8 5"],G:[6,"M5.6 1.4Q4.6 0 3 0Q0 0 0 5Q0 10 3 10Q6 10 6 6L3.4 6"],
+        H:[5.6,"M0 0L0 10M5.6 0L5.6 10M0 5L5.6 5"],I:[1,"M0.5 0L0.5 10"],J:[4.6,"M4.6 0L4.6 7Q4.6 10 2.3 10Q0 10 0 7.6"],
+        K:[5.4,"M0 0L0 10M5.4 0L0 6.2M1.8 4.6L5.4 10"],L:[4.6,"M0 0L0 10L4.6 10"],M:[7,"M0 10L0.6 0L3.5 7L6.4 0L7 10"],
+        N:[5.6,"M0 10L0 0L5.6 10L5.6 0"],O:[6,"M3 0Q0 0 0 5Q0 10 3 10Q6 10 6 5Q6 0 3 0Z"],P:[5.2,"M0 10L0 0L3 0Q5.2 0 5.2 2.7Q5.2 5.4 3 5.4L0 5.4"],
+        Q:[6.4,"M3 0Q0 0 0 5Q0 10 3 10Q6 10 6 5Q6 0 3 0ZM3.6 7L6.4 10.6"],R:[5.4,"M0 10L0 0L3 0Q5.2 0 5.2 2.7Q5.2 5.4 3 5.4L0 5.4M2.4 5.4L5.4 10"],
+        S:[5.2,"M5 1.2Q4.2 0 2.6 0Q0.2 0 0.2 2.5Q0.2 4.6 2.6 5Q5.2 5.5 5.2 7.6Q5.2 10 2.6 10Q0.8 10 0 8.6"],T:[6,"M0 0L6 0M3 0L3 10"],
+        U:[5.6,"M0 0L0 7Q0 10 2.8 10Q5.6 10 5.6 7L5.6 0"],V:[6,"M0 0L3 10L6 0"],W:[8,"M0 0L1.9 10L4 2.6L6.1 10L8 0"],
+        X:[5.6,"M0 0L5.6 10M5.6 0L0 10"],Y:[5.6,"M0 0L2.8 5L5.6 0M2.8 5L2.8 10"],Z:[5.4,"M0 0L5.4 0L0 10L5.4 10"],
+        "0":[5,"M2.5 0Q0 0 0 5Q0 10 2.5 10Q5 10 5 5Q5 0 2.5 0Z"],"1":[3,"M0 2L2 0L2 10"],"2":[5,"M0 2Q0.6 0 2.6 0Q5 0 5 2.6Q5 4.6 0 10L5 10"],
+        "!":[1,"M0.5 0L0.5 6.8M0.5 9.4L0.5 10"],"?":[4.6,"M0 1.6Q0.6 0 2.4 0Q4.6 0 4.6 2.4Q4.6 4 2.4 5.2L2.4 7M2.4 9.4L2.4 10"],
+        ".":[1,"M0.5 9.4L0.5 10"],",":[1.4,"M0.9 9.2L0.3 11"],"'":[1,"M0.5 0L0.5 2.6"],"-":[3.6,"M0 5.4L3.6 5.4"],
+      };
+      const script = (text, seed = 1, cap = .9, step = .04, delay = .15, cls = '') => {
+        const clean = String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase(), gl = []; let x = 0;
+        for (let i = 0; i < clean.length; i++) { const g = G[clean[i]]; if (!g) { x += 3.2; continue }
+          gl.push({ d: g[1], x: round(x), w: g[0], dy: round((hash(i * 7.31 + seed * 13.7) - .5) * 1.1), rot: round((hash(i * 3.17 + seed * 5.3) - .5) * 8) }); x += g[0] + 1.9 }
+        const w = gl.length ? gl[gl.length - 1].x + gl[gl.length - 1].w : 0, vbW = w + 6;
+        return `<svg${cls ? ` class="${cls}"` : ''} viewBox="-3 -2 ${vbW} 14" style="height:${cap * 1.4}em;width:${cap * vbW / 10}em" focusable="false" aria-hidden="true"><g transform="skewX(-12)">` +
+          gl.map((g, i) => `<path d="${g.d}" transform="translate(${g.x} ${g.dy}) rotate(${g.rot} ${g.w / 2} 5)" style="animation-delay:${delay + i * step}s"/>`).join('') + '</g></svg>';
+      };
+      const star = (n, o, inn, wob = 0, seed = 0) => { const pts = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? inn : o * (1 + (hash(i * 9.7 + seed) - .5) * wob); pts.push(round(Math.cos(a) * r) + ' ' + round(Math.sin(a) * r)) } return 'M' + pts.join('L') + 'Z' };
+      const loop = () => { const pts = []; for (let i = 0; i <= 140; i++) { const u = i / 140, a = Math.PI * .92 + u * 1.1 * Math.PI * 2, k = 1 - .06 * u + .015 * Math.sin(a * 3), x = Math.cos(a) * 46 * k, y = Math.sin(a) * 14.4 * k * (1 + .04 * u), t = -5 * Math.PI / 180; pts.push(round(50 + x * Math.cos(t) - y * Math.sin(t)) + ' ' + round(20 + x * Math.sin(t) + y * Math.cos(t))) } return 'M' + pts.join('L') };
+      const measure = (root, screen) => root.querySelectorAll('path').forEach(p => { const tot = p.getTotalLength(); let len = tot; const m = screen && p.getScreenCTM();
+        if (m) { len = 0; let pr = null; for (let i = 0; i <= 64; i++) { const q = p.getPointAtLength(i / 64 * tot).matrixTransform(m); if (pr) len += Math.hypot(q.x - pr.x, q.y - pr.y); pr = q } len *= 1.6 }
+        p.style.setProperty('--l', Math.ceil(len) + 1) });
+      return { hash, round, script, star, loop, measure };
+    })();
+
+    document.querySelectorAll('.scribble[data-script]').forEach((el, i) => {
+      el.innerHTML = DA.script(el.dataset.script, i + 3);
+      DA.measure(el); io.observe(el);
+    });
+    document.querySelectorAll('.loop').forEach(l => {
+      l.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${DA.loop()}"/></svg>`);
+      new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; DA.measure(l, true); l.classList.add('in'); o.disconnect() }, { threshold: .2 }).observe(l);
+    });
+
+    // ===== Hero étoile (repris de A, branché sur le moteur DA) =====
+    (() => {
+      const root = document.getElementById('hero');
+
+      // Poussière sur la pellicule
+      const fx = document.getElementById('fx');
+      for (let i = 0; i < 22; i++) {
+        const d = document.createElement('span'), s = DA.round(1 + DA.hash(i * 5.3 + 3) * 2.2);
+        d.className = 'stf-dust';
+        Object.assign(d.style, { left: DA.round(DA.hash(i * 1.7 + 3) * 100) + '%', top: DA.round(DA.hash(i * 2.9 + 7) * 100) + '%', width: s + 'px', height: s + 'px', opacity: DA.round(.12 + DA.hash(i * 8.1 + 3) * .4) });
+        fx.appendChild(d);
+      }
+
+      // Étoile, boucle, séparateurs, mains
+      document.getElementById('star-path').setAttribute('d', DA.star(10, 46, 20, .22, 2));
+      document.querySelector('#orbit path').setAttribute('d', DA.loop());
+      root.querySelectorAll('.stf-sep path').forEach(p => p.setAttribute('d', DA.star(8, 5.6, 1.5)));
+      const HAND = 'M8 13V3.5A2 2 0 0 1 12 3.5V10.5A2 2 0 0 1 16 10.5V11.5A2 2 0 0 1 20 11.5V12.5A1.8 1.8 0 0 1 23.6 12.5V19Q23.6 27 16 27H13Q9.5 27 7.6 24L3 17.4Q2 15.6 3.6 14.8Q5 14.2 6.2 15.6L8 18Z';
+      root.querySelectorAll('.stf-hand').forEach(h => h.innerHTML =
+        `<svg viewBox="0 -5 26 33" focusable="false"><path class="stf-click" d="M10 0.2V-3.4M5.6 1.4L3.3-0.9M14.4 1.4L16.7-0.9"/><path class="stf-palm" d="${HAND}"/><path class="stf-knuckle" d="M12 10.5V15M16 11.5V15.5M20 12.5V16"/></svg>`);
+
+      // Lettrage à la main
+      document.getElementById('lead').innerHTML = DA.script('le barbier vient', 3, .42, .06, .3, 'stf-script');
+      root.querySelectorAll('[data-cap]').forEach((c, i) => c.innerHTML = DA.script(c.dataset.cap, +c.dataset.seed, .78, .035, 1.2 + i * .5, 'stf-script'));
+      DA.measure(root.querySelector('.stf-lead')); root.querySelectorAll('.stf-cap').forEach(c => DA.measure(c));
+
+      // Le mot qui change quand on clique l'étoile
+      const PLACES = ['Chez vous', 'Au bureau', "À l'hôtel"];
+      let idx = 0;
+      const wordEl = document.getElementById('word');
+      const renderWord = () => {
+        const w = PLACES[idx];
+        wordEl.innerHTML = `<span class="stf-sr">Le barbier vient ${w.toLowerCase()}</span><span aria-hidden="true">` +
+          [...w].map((c, i) => `<span class="stf-ch" style="animation-delay:${i * .035}s">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '</span>';
+      };
+      renderWord();
+
+      const star = document.getElementById('star'), pop = document.getElementById('pop');
+      star.addEventListener('click', () => {
+        idx = (idx + 1) % PLACES.length;
+        renderWord();
+        star.querySelector('.stf-sparks')?.remove();
+        const sp = document.createElement('span'); sp.className = 'stf-sparks'; sp.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 12; i++) sp.innerHTML += `<span class="stf-spark" style="--a:${i * 30 + 15}deg;width:${62 * (i % 2 ? .7 : 1)}%"><i></i></span>`;
+        star.appendChild(sp);
+        if (!reduce) pop.animate([{ transform: 'scale(1) rotate(0deg)' }, { transform: 'scale(1.25) rotate(200deg)', offset: .45 }, { transform: 'scale(1) rotate(360deg)' }], { duration: 700, easing: 'cubic-bezier(.2,.9,.25,1.1)' });
+      });
+
+      // Copier le numéro
+      const copiedEl = document.getElementById('copied'), status = document.getElementById('status');
+      let t;
+      document.getElementById('phone').addEventListener('click', async () => {
+        const num = '06 00 00 00 00';
+        try { await navigator.clipboard.writeText(num) } catch { location.href = 'tel:' + num.replace(/\s/g, ''); return }
+        copiedEl.innerHTML = DA.script('Copie !', 11, .78, .035, 0, 'stf-script'); DA.measure(copiedEl);
+        status.textContent = 'Numéro copié';
+        clearTimeout(t); t = setTimeout(() => { copiedEl.innerHTML = ''; status.textContent = '' }, 2400);
+      });
+
+      // Apparition, puis parallaxe à la souris
+      const start = () => { root.classList.add('is-in'); DA.measure(document.getElementById('orbit'), true) };
+      new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { start(); o.disconnect() } }, { threshold: .2 }).observe(root);
+      root.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = root.getBoundingClientRect();
+        root.style.setProperty('--px', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+        root.style.setProperty('--py', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3));
+      });
+      root.addEventListener('pointerleave', () => { root.style.setProperty('--px', 0); root.style.setProperty('--py', 0) });
+
+      // Menu masqué tant que le hero est à l'écran
+      const nav = document.getElementById('site-nav');
+      new IntersectionObserver(([e]) => nav.classList.toggle('-translate-y-full', e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(root);
+    })();
+
+    // ===== Barre mobile : visible hors du hero et hors du formulaire =====
+    const bar = document.getElementById('mobile-cta');
+    const hidden = new Set(['hero']);
+    const barIo = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? hidden.add(e.target.id) : hidden.delete(e.target.id));
+      const on = hidden.size === 0;
+      bar.classList.toggle('translate-y-[150%]', !on);
+      bar.classList.toggle('opacity-0', !on);
+      bar.classList.toggle('pointer-events-none', !on);
+    }, { threshold: 0.05 });
+    ['hero', 'reserver'].forEach(id => barIo.observe(document.getElementById(id)));
+
+    // ===== Zone (démo : codes postaux) =====
+    const FREE = ['31000','31100','31200','31300','31400','31500','31130','31240','31770','31170','31700','31650'];
+    const NEAR = ['31600','31320','31150','31140','31120','31830','31780','31270','31790'];
+    document.getElementById('zone-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const cp = document.getElementById('cp').value.trim();
+      const out = document.getElementById('zone-result');
+      out.className = 'mt-4 min-h-6 font-medium';
+      if (!/^\d{5}$/.test(cp)) { out.textContent = 'Entrez un code postal à 5 chiffres'; out.classList.add('text-sable'); return; }
+      if (FREE.includes(cp)) { out.textContent = 'Déplacement offert chez vous'; out.classList.add('text-craie'); }
+      else if (NEAR.includes(cp)) { out.textContent = 'Je viens chez vous, avec 5 € de déplacement'; out.classList.add('text-craie'); }
+      else { out.textContent = 'Un peu loin pour un trajet seul : écrivez-moi, on trouvera une solution'; out.classList.add('text-sable'); }
+    });
+
+    // ===== Réservation par étapes (démo : pas encore d'envoi, créneaux pris inventés) =====
+    (() => {
+const SERVICES = [
+  ['Coupe', '25 €', '30 min'], ['Coupe et barbe', '38 €', '50 min'], ['Dégradé', '28 €', '40 min'],
+  ['Barbe', '15 €', '20 min'], ["Rasage à l'ancienne", '25 €', '30 min'], ['Enfant', '15 €', '20 min'],
+];
+const SLOTS = []; for (let h = 9; h < 19; h++) if (h !== 13) SLOTS.push(h + ' h 00', h + ' h 30');
+const DAY = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const MONTH = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MONTHS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const isOpen = d => d.getDay() >= 2 && d > today; // mardi à samedi, à partir de demain
+const firstOpen = () => { const d = new Date(today); do d.setDate(d.getDate() + 1); while (!isOpen(d)); return d };
+const key = d => d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) };
+const taken = (d, si) => hash(key(d) * 13 + si * 7) < .3; // démo : créneaux déjà pris
+
+const state = { service: null, date: firstOpen(), view: null, slot: null, cp: '', zone: null, name: '', tel: '' };
+let step = 0, dir = 1;
+const stage = document.getElementById('bk-stage'), recap = document.getElementById('bk-recap');
+const tap = () => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8) };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function zoneOf(cp) {
+  if (!/^\d{5}$/.test(cp)) return null;
+  if (FREE.includes(cp)) return { ok: true, text: 'Déplacement offert' };
+  if (NEAR.includes(cp)) return { ok: true, text: 'Autour de Toulouse · +5 € de déplacement' };
+  return { ok: false, text: 'Hors zone. Appelez, on trouve une solution.' };
+}
+const dayLabel = () => `${DAY[state.date.getDay()]} ${state.date.getDate()} ${MONTH[state.date.getMonth()]}`;
+state.view = new Date(state.date.getFullYear(), state.date.getMonth(), 1);
+
+function go(n) { dir = n > step ? 1 : -1; step = n; render() }
+
+function renderRecap() {
+  const chips = [];
+  if (state.service !== null && step > 0) chips.push([0, SERVICES[state.service][0]]);
+  if (state.slot !== null && step > 1) chips.push([1, `${dayLabel()} · ${state.slot}`]);
+  if (state.zone && step > 2) chips.push([2, state.cp]);
+  recap.innerHTML = chips.map(([s, t]) => `<button type="button" data-go="${s}" class="cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] rounded-full bg-lin px-4 text-base hover:bg-sable/60 transition-colors">${t}<svg class="h-3.5 w-3.5 text-encre/50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>`).join('');
+}
+
+function render() {
+  document.querySelectorAll('.bar i').forEach((b, i) => b.style.transform = `scaleX(${i < step || step === 4 ? 1 : i === step ? .35 : 0})`);
+  document.getElementById('bk-count').textContent = step < 4 ? `${step + 1}/4` : '';
+  document.getElementById('bk-back').classList.toggle('invisible', step === 0 || step === 4);
+  renderRecap();
+  const cls = `step ${dir < 0 ? 'back' : ''} flex-1 flex flex-col`;
+
+  if (step === 0) stage.innerHTML = `<div class="${cls}">
+    <h3 class="display text-[2rem] md:text-4xl">Qu'est-ce qu'on fait ?</h3>
+    <div class="mt-6 grid grid-cols-2 gap-2.5">
+      ${SERVICES.map(([n, p, t], i) => `<button type="button" data-service="${i}" aria-pressed="${state.service === i}" class="opt cursor-pointer text-left rounded-2xl border border-encre/15 bg-blanc px-4 py-4 min-h-[88px] flex flex-col justify-between hover:border-encre/40">
+        <span class="font-medium leading-tight">${n}</span>
+        <span class="sub mt-2 flex items-baseline justify-between gap-2 text-encre/60"><span class="display text-2xl text-current num">${p}</span><span>${t}</span></span></button>`).join('')}
+    </div>
+    <a href="tel:+33600000000" class="mt-4 inline-flex items-center min-h-11 text-encre/70 underline underline-offset-4 w-fit">Mariage, groupe ou entreprise ? Appelez</a>
+  </div>`;
+
+  if (step === 1) {
+    const v = state.view, start = (new Date(v.getFullYear(), v.getMonth(), 1).getDay() + 6) % 7;
+    const cells = [];
+    const rows = Math.ceil((start + new Date(v.getFullYear(), v.getMonth() + 1, 0).getDate()) / 7);
+    for (let i = 0; i < rows * 7; i++) cells.push(new Date(v.getFullYear(), v.getMonth(), i - start + 1));
+    const canPrev = v > new Date(today.getFullYear(), today.getMonth(), 1);
+    stage.innerHTML = `<div class="${cls}">
+      <h3 class="display text-[2rem] md:text-4xl">Quand ?</h3>
+      <div class="mt-5 rounded-2xl border border-encre/10 bg-blanc grid sm:grid-cols-[1fr_170px] overflow-hidden">
+        <div class="p-1 sm:p-4">
+          <div class="flex items-center justify-between">
+            <button type="button" data-month="-1" ${canPrev ? '' : 'disabled'} aria-label="Mois précédent" class="grid place-items-center h-11 w-11 rounded-full cursor-pointer hover:bg-encre/5 disabled:opacity-20 disabled:cursor-default"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="display text-2xl">${MONTHS[v.getMonth()]} ${v.getFullYear()}</span>
+            <button type="button" data-month="1" aria-label="Mois suivant" class="grid place-items-center h-11 w-11 rounded-full cursor-pointer hover:bg-encre/5"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="mt-1 grid grid-cols-7 text-center text-sm text-encre/55">${['Lu','Ma','Me','Je','Ve','Sa','Di'].map(d => `<span class="py-2">${d}</span>`).join('')}</div>
+          <div class="grid grid-cols-7 gap-y-1 text-center">
+            ${cells.map(d => { const out = d.getMonth() !== v.getMonth(), open = !out && isOpen(d), sel = key(d) === key(state.date);
+              return `<button type="button" data-date="${d.getTime()}" ${open ? '' : 'disabled'} aria-pressed="${sel}" aria-label="${DAY[d.getDay()]} ${d.getDate()} ${MONTH[d.getMonth()]}"
+                class="opt mx-auto grid place-items-center h-11 w-full max-w-11 rounded-full num border border-transparent ${open ? 'cursor-pointer hover:bg-encre/5' : 'cursor-default'} ${out ? 'text-encre/20' : open ? '' : 'text-encre/30'}">${d.getDate()}</button>` }).join('')}
+          </div>
+          <p class="mt-2 px-2 pb-2 sm:pb-0 text-encre/60">Fermé le dimanche et le lundi</p>
+        </div>
+        <div class="border-t sm:border-t-0 sm:border-l border-encre/10 p-3 sm:p-4 flex flex-col min-h-0">
+          <p class="text-center font-semibold">${dayLabel()}</p>
+          <div id="bk-slots" class="no-bar mt-3 grid grid-cols-3 sm:grid-cols-1 gap-2 sm:overflow-y-auto sm:max-h-[300px] sm:pr-1">
+            ${SLOTS.map((s, i) => { const off = taken(state.date, i); return `<button type="button" data-slot="${s}" ${off ? 'disabled' : ''} aria-pressed="${state.slot === s}" class="opt min-h-[44px] rounded-full border py-2.5 font-medium num ${off ? 'border-transparent text-encre/25 line-through cursor-not-allowed' : 'cursor-pointer border-encre/15 bg-craie hover:border-encre/40'}">${s}</button>` }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if (step === 2) {
+    stage.innerHTML = `<div class="${cls}">
+      <h3 class="display text-[2rem] md:text-4xl">Où ?</h3>
+      <label for="bk-cp" class="mt-6 font-medium">Code postal</label>
+      <input id="bk-cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="${state.cp}" placeholder="31000"
+        class="mt-2 w-full rounded-full bg-blanc border border-encre/20 px-6 py-3 display text-4xl tracking-[.15em] num focus:outline-none focus:border-olive" />
+      <p id="bk-zone" class="mt-3 min-h-6"></p>
+      <button id="bk-next" type="button" disabled class="mt-auto cursor-pointer min-h-[52px] rounded-full bg-olive text-craie font-semibold py-4 disabled:opacity-30 disabled:cursor-not-allowed">Continuer</button>
+    </div>`;
+    const cp = document.getElementById('bk-cp'), zone = document.getElementById('bk-zone'), next = document.getElementById('bk-next');
+    const check = () => {
+      state.cp = cp.value.replace(/\D/g, '').slice(0, 5); cp.value = state.cp;
+      state.zone = zoneOf(state.cp);
+      zone.textContent = state.zone ? state.zone.text : '';
+      zone.className = 'mt-3 min-h-6 ' + (state.zone?.ok ? 'text-olive font-semibold' : 'text-err');
+      next.disabled = !state.zone?.ok;
+      if (state.zone?.ok && document.activeElement === cp && cp.dataset.typed) setTimeout(() => { if (step === 2 && state.zone?.ok) go(3) }, 600);
+    };
+    cp.addEventListener('input', () => { cp.dataset.typed = 1; check() });
+    next.addEventListener('click', () => go(3));
+    check(); setTimeout(() => cp.focus({ preventScroll: true }), 50);
+  }
+
+  if (step === 3) {
+    stage.innerHTML = `<form class="${cls}" id="bk-who" novalidate>
+      <h3 class="display text-[2rem] md:text-4xl">À qui Gian confirme ?</h3>
+      <label for="bk-name" class="mt-6 font-medium">Prénom</label>
+      <input id="bk-name" autocomplete="given-name" enterkeyhint="next" value="${esc(state.name)}" class="field mt-2" />
+      <label for="bk-tel" class="mt-4 font-medium">Téléphone</label>
+      <input id="bk-tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" value="${esc(state.tel)}" class="field mt-2 num" />
+      <p id="bk-err" class="mt-2 min-h-6 text-err"></p>
+      <div class="mt-auto pt-4 grid gap-2">
+        <button class="cursor-pointer min-h-[52px] rounded-full bg-olive text-craie font-semibold py-4 hover:bg-encre transition-colors">Envoyer · ${SERVICES[state.service][1]}</button>
+        <a id="bk-wa" class="text-center min-h-[48px] grid place-items-center rounded-full border border-encre/50 font-medium hover:bg-encre/5 transition-colors" target="_blank" rel="noopener">Plutôt sur WhatsApp</a>
+      </div>
+    </form>`;
+    const f = document.getElementById('bk-who'), name = document.getElementById('bk-name'), tel = document.getElementById('bk-tel');
+    const msg = () => `Bonjour Gian, je voudrais réserver : ${SERVICES[state.service][0]}, ${dayLabel()} à ${state.slot}, au ${state.cp}.${state.name ? ' ' + state.name : ''}`;
+    const wa = document.getElementById('bk-wa');
+    const sync = () => { state.name = name.value.trim(); state.tel = tel.value.trim(); wa.href = 'https://wa.me/33600000000?text=' + encodeURIComponent(msg()) };
+    [name, tel].forEach(i => i.addEventListener('input', sync)); sync();
+    name.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tel.focus() } });
+    f.addEventListener('submit', e => {
+      e.preventDefault(); sync();
+      const err = document.getElementById('bk-err');
+      if (!state.name) { err.textContent = 'Il manque votre prénom'; name.focus(); return }
+      if (state.tel.replace(/\D/g, '').length < 10) { err.textContent = 'Ce numéro paraît incomplet'; tel.focus(); return }
+      go(4);
+    });
+    setTimeout(() => name.focus({ preventScroll: true }), 50);
+  }
+
+  if (step === 4) stage.innerHTML = `<div class="${cls} items-center justify-center text-center">
+    <svg class="check h-20 w-20 text-olive" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="m17 29 7 7 15-16"/></svg>
+    <h3 class="mt-6 display text-[2rem] md:text-4xl">C'est noté, ${esc(state.name)}</h3>
+    <p class="mt-3 text-encre/70 max-w-xs">${SERVICES[state.service][0]} le ${dayLabel()} à ${state.slot}. Gian vous confirme par SMS au ${esc(state.tel)}.</p>
+    <button type="button" data-reset class="mt-6 inline-flex items-center min-h-11 cursor-pointer text-encre/70 underline underline-offset-4">Réserver pour quelqu'un d'autre</button>
+  </div>`;
+}
+
+// Un seul écouteur pour tous les choix
+stage.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.service) { tap(); state.service = +b.dataset.service; b.setAttribute('aria-pressed', 'true'); setTimeout(() => { if (step === 0) go(1) }, 180) }
+  if (b.dataset.date) { tap(); state.date = new Date(+b.dataset.date); state.slot = null; dir = 0; render(); stage.firstElementChild.classList.remove('step'); if (innerWidth < 640) document.getElementById('bk-slots').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }) }
+  if (b.dataset.month) { const v = state.view; state.view = new Date(v.getFullYear(), v.getMonth() + +b.dataset.month, 1); dir = 0; render(); stage.firstElementChild.classList.remove('step') }
+  if (b.dataset.slot) { tap(); state.slot = b.dataset.slot; b.setAttribute('aria-pressed', 'true'); setTimeout(() => { if (step === 1) go(2) }, 180) }
+  if (b.hasAttribute('data-reset')) { Object.assign(state, { service: null, slot: null, cp: '', zone: null, name: '', tel: '' }); go(0) }
+});
+recap.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go) });
+document.getElementById('bk-back').addEventListener('click', () => go(step - 1));
+render();
+    })();
+  </script>
+</body>
+</html>

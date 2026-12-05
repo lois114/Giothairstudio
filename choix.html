@@ -36,10 +36,11 @@
 
 <script>
 const G = [
-  { title: "À partir du moodboard", sub: "Trois variantes de la maquette A, dans l'ambiance pierre, olive et lumière chaude", items: [
+  { title: "À partir du moodboard", sub: "Quatre variantes de la maquette A, dans l'ambiance pierre, olive et lumière chaude", items: [
     { l: 'A1', name: 'Pierre', url: 'v2/pierre.html', line: "Version jour, minérale, éclairée par en dessous comme le comptoir" },
     { l: 'A2', name: "L'olivier", url: 'v2/olivier.html', line: "Ombres de feuillage, grands aplats olive, mosaïque de détails" },
     { l: 'A3', name: 'Le miroir', url: 'v2/miroir.html', line: "Version du soir, sombre et chaude, halos de miroir rétroéclairé" },
+    { l: 'A4', name: "L'étoile au soir", url: 'v2/etoile.html', line: "Le haut de page à l'étoile de A, puis le site du soir façon moodboard" },
   ] },
   { title: 'Les trois premières pistes', sub: "Même contenu, trois façons de le montrer", items: [
     { l: 'A', name: "L'étoile", url: 'index.html', line: "Affiche qui bouge, lettrage à la main, clair ou sombre selon le téléphone" },
@@ -65,7 +66,7 @@ document.getElementById('groups').innerHTML = G.map(g => `
   <section>
     <h2 class="text-xl font-semibold tracking-tight">${g.title}</h2>
     <p class="mt-1 text-muted">${g.sub}</p>
-    <div class="mt-6 grid gap-8 md:grid-cols-3">${g.items.map(card).join('')}</div>
+    <div class="mt-6 grid gap-8 md:grid-cols-2 ${g.items.length === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}">${g.items.map(card).join('')}</div>
   </section>`).join('');
 
 const fitOne = s => { const f = s.querySelector('iframe'); if (s.clientWidth) f.style.transform = `scale(${s.clientWidth / 1440})` };
